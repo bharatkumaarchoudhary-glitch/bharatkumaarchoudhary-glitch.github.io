@@ -24,6 +24,7 @@ p{margin:0}
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; font-weight: 500">
 <a href="#services" style="color: #334155; text-decoration: none">Services</a>
 <a href="#work" style="color: #334155; text-decoration: none">Case studies</a>
+<a href="#projects" style="color: #334155; text-decoration: none">Projects</a>
 <a href="#how" style="color: #334155; text-decoration: none">How I work</a>
 <a href="#contact" style="color: #334155; text-decoration: none">Contact</a>
 </nav>
@@ -114,6 +115,45 @@ p{margin:0}
 <p><strong style="color: #0F172A">Result.</strong> A complete enrollment workflow with submissions accepted by the FBI and CBI.</p>
 </div>
 </article>
+</div>
+</section>
+
+<section id="projects" style="background: #FFFFFF; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0">
+<div class="wrap" style="max-width: 1120px; margin: 0 auto; padding: 88px 40px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<h2 style="font-size: 40px; letter-spacing: -0.01em">Open-source projects</h2>
+<p style="font-size: 18px; line-height: 1.55; color: #475569">Working code you can run, built around the problems my clients face. Each repository has tests, a README with measured results, and runs with one command. All data is synthetic.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px">
+<article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1D4ED8">RegTech · AML screening</p>
+<h3 style="font-size: 22px; line-height: 1.25">Name Screening Engine</h3>
+<p style="font-size: 16px; line-height: 1.6; color: #334155">Sanctions, PEP and adverse-media name screening with fuzzy matching, explainable scores and a back-pressured pipeline.</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li style="font-size: 15px; color: #0F172A">27,700 names/second on 2 vCPUs</li><li style="font-size: 15px; color: #0F172A">93–100% of disguised names caught</li><li style="font-size: 15px; color: #0F172A">.NET 8 · Channels · Jaro-Winkler · 34 tests</li></ul>
+<a href="https://github.com/bharatkumaarchoudhary-glitch/name-screening-engine" style="margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 15px">View code on GitHub →</a>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1D4ED8">Background screening</p>
+<h3 style="font-size: 22px; line-height: 1.25">Background Check Order API</h3>
+<p style="font-size: 16px; line-height: 1.6; color: #334155">FCRA-style workflow: orders, vendor results, review, pre-adverse notice, response window and disputes.</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li style="font-size: 15px; color: #0F172A">Idempotent order creation</li><li style="font-size: 15px; color: #0F172A">Optimistic concurrency with ETags</li><li style="font-size: 15px; color: #0F172A">Append-only audit trail · 26 tests</li></ul>
+<a href="https://github.com/bharatkumaarchoudhary-glitch/background-check-api" style="margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 15px">View code on GitHub →</a>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1D4ED8">Legacy modernization</p>
+<h3 style="font-size: 22px; line-height: 1.25">.NET Modernization Case Study</h3>
+<p style="font-size: 16px; line-height: 1.6; color: #334155">A blocking legacy service rebuilt on async .NET 8, with characterisation tests proving the output is unchanged.</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li style="font-size: 15px; color: #0F172A">22.6x throughput on the same hardware</li><li style="font-size: 15px; color: #0F172A">p99 latency from 3.3 s to 35 ms</li><li style="font-size: 15px; color: #0F172A">Totals fixed on 649 of 1,000 statements</li></ul>
+<a href="https://github.com/bharatkumaarchoudhary-glitch/dotnet-modernization-case-study" style="margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 15px">View code on GitHub →</a>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1D4ED8">Healthcare compliance</p>
+<h3 style="font-size: 22px; line-height: 1.25">Credential Expiry Tracker</h3>
+<p style="font-size: 16px; line-height: 1.6; color: #334155">Licences, certifications and immunisations per role: who can work today, and expiry reminders sent exactly once.</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li style="font-size: 15px; color: #0F172A">Four validity rules, including flu season</li><li style="font-size: 15px; color: #0F172A">60/30/7/0-day reminders, never duplicated</li><li style="font-size: 15px; color: #0F172A">Look-ahead compliance by date · 25 tests</li></ul>
+<a href="https://github.com/bharatkumaarchoudhary-glitch/credential-expiry-tracker" style="margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 15px">View code on GitHub →</a>
+</article>
+</div>
 </div>
 </section>
 
