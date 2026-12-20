@@ -1,0 +1,17 @@
+/* contact.css — dark contact band + footer */
+.contact{position:relative;overflow:hidden;isolation:isolate;background:var(--band);color:#E8ECEF;padding:104px 0 0}
+.contact::before{content:"";position:absolute;z-index:-1;width:720px;height:720px;right:-220px;top:-320px;border-radius:50%;background:radial-gradient(closest-side,rgba(69,193,165,.22),transparent);filter:blur(10px)}
+.contact h2{color:#fff;font-size:clamp(36px,5vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:800;max-width:16ch}
+.contact .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:end}
+.contact p{font-size:18px;color:#B9C2CB;max-width:48ch;margin-top:22px}
+.mail{display:block;font:700 clamp(22px,2.6vw,32px) var(--display);color:#fff;text-decoration:none;letter-spacing:-.02em;border-bottom:2px solid #3A4757;padding-bottom:12px;margin-bottom:22px;word-break:break-all}
+.mail:hover{color:#8FD3C2;border-color:#8FD3C2}
+.contact .ctas{margin-top:0}
+.contact .btn-primary{background:#fff;color:var(--ink);border-color:#fff}
+.contact .btn-primary:hover{background:#8FD3C2;border-color:#8FD3C2;color:var(--ink)}
+.contact .btn-ghost{color:#fff;border-color:#4A5868}
+.contact .btn-ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+.contact :focus-visible{outline-color:#8FD3C2}
+footer{margin-top:96px;border-top:1px solid #2E3A48;padding:26px 0 34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:#8C97A3}
+@media (max-width:980px){.contact .grid{grid-template-columns:1fr;gap:40px}}
+@media (max-width:720px){.contact{padding-top:72px}footer{margin-top:64px}}

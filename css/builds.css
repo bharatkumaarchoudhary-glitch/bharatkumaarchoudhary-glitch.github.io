@@ -1,0 +1,77 @@
+/* builds.css — own products, trading bot, concept build cards */
+.product-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-bottom:22px;box-shadow:0 30px 60px -44px rgba(27,36,48,.5)}
+.pc-info{padding:34px}
+.pc-info .kind{font-size:13.5px;color:var(--cleared);font-weight:600;margin-bottom:10px}
+.pc-info h3{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.025em;line-height:1.1}
+.pc-info > p{color:var(--muted);margin-top:14px;font-size:15.5px}
+.pc-info .links a{font-weight:600;text-decoration:none}
+.pc-flow{margin:0;padding:34px;border-left:1px solid var(--rule);background:linear-gradient(160deg,var(--cleared-soft),transparent 55%)}
+.pc-teaser{display:grid;gap:12px;align-content:center}
+.teaser-tile{padding:16px 18px;border-radius:10px;background:var(--surface);border:1px solid var(--rule)}
+.teaser-tile b{display:block;font:700 16px var(--display)}
+.teaser-tile span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.concept{display:inline-block;margin-right:8px;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:4px;border:1px solid var(--rule);color:var(--muted);background:var(--surface)}
+.concept.dark{border-color:#3A4757;background:transparent;color:#C9D2DA}
+.did{list-style:none;padding:0;margin:16px 0 18px;display:flex;flex-wrap:wrap;gap:6px}
+.did li{font-size:12.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:var(--chip);color:var(--muted)}
+
+/* trading bot */
+.bot{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);background:var(--band);color:#E8ECEF;border-radius:14px;overflow:hidden}
+.bot-info{padding:34px}
+.bot .kind{font-size:13.5px;color:#8FD3C2;font-weight:600;margin-bottom:10px}
+.bot h3{color:#fff;font-size:clamp(26px,2.6vw,32px);letter-spacing:-.025em;line-height:1.1}
+.bot p{color:#B9C2CB;margin-top:14px;font-size:15.5px}
+.bot p.honest{font-size:14px;color:#8FD3C2;border-left:2px solid #2E5A50;padding-left:12px}
+.bot .did li{background:#263240;color:#C9D2DA}
+.bot .links{margin-top:6px}
+.bot .links a{color:#8FD3C2;font-weight:600;text-decoration:none}
+.bot-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;border:1px solid #2E3A48;border-radius:10px}
+.bot-stats div{padding:14px}
+.bot-stats div + div{border-left:1px solid #2E3A48}
+.bot-stats b{display:block;color:#fff;font:800 22px/1.1 var(--display);letter-spacing:-.02em}
+.bot-stats span{display:block;margin-top:4px;font-size:12.5px;color:#8C97A3;line-height:1.35}
+.pipe{padding:34px;border-left:1px solid #2E3A48;display:grid;gap:10px;align-content:center;background:linear-gradient(160deg,rgba(143,211,194,.08),transparent 60%)}
+.pipe-step{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:14px;padding:14px 16px;border:1px solid #2E3A48;border-radius:10px;background:rgba(255,255,255,.03);position:relative}
+.pipe-step + .pipe-step::before{content:"";position:absolute;left:32px;top:-11px;height:10px;width:2px;background:#3A4757}
+.pipe-step .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#12352E;color:#8FD3C2}
+.pipe-step b{display:block;color:#fff;font:700 15px var(--display)}
+.pipe-step small{display:block;color:#8C97A3;font-size:13px}
+.pipe-step em{font-style:normal;font-size:12px;color:#8FD3C2;border:1px solid #2E5A50;border-radius:999px;padding:2px 8px}
+
+/* concept build cards */
+.builds{margin-top:22px;display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.build{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);border-radius:12px;overflow:hidden;transition:translate .25s ease,box-shadow .25s,border-color .25s}
+.build:hover{translate:0 -4px;border-color:color-mix(in srgb,var(--cleared) 45%,var(--rule));box-shadow:0 24px 44px -30px color-mix(in srgb,var(--ink) 60%,transparent)}
+.shot{--a:var(--cleared);--b:var(--cleared-soft);aspect-ratio:16/9;background:var(--b);padding:18px 22px 0;border-bottom:1px solid var(--rule)}
+.v2{--a:#3B5BDB;--b:#E3E9FF}.v3{--a:#B7791F;--b:#F8EBD3}.v4{--a:#C2255C;--b:#FBE3EC}
+@media (prefers-color-scheme:dark){.v2{--b:#1B2440}.v3{--b:#3A2C14}.v4{--b:#3A1626}}
+.browser{height:100%;background:var(--surface);border-radius:8px 8px 0 0;box-shadow:0 -1px 0 var(--rule),0 18px 30px -20px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column}
+.browser .chrome{display:flex;align-items:center;gap:5px;padding:8px 10px;border-bottom:1px solid var(--rule)}
+.browser .chrome i{width:7px;height:7px;border-radius:50%;background:var(--rule)}
+.browser .chrome span{margin-left:8px;flex:1;height:14px;border-radius:7px;background:var(--chip);font-size:9.5px;line-height:14px;padding:0 8px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.browser .screen{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:top}
+.build-body{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.build .kind{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.build h3{font-size:23px;letter-spacing:-.02em;margin-bottom:10px}
+.build p{font-size:15.5px;color:var(--muted)}
+.feats{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:14.5px}
+.feats .feat{display:flex;gap:8px;align-items:center}
+.feats .feat::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cleared);flex:none}
+.build .links{margin-top:auto;display:flex;gap:18px;flex-wrap:wrap}
+.build .links a{font-weight:600;text-decoration:none}
+.build .links a:hover{text-decoration:underline}
+
+@supports (animation-timeline:scroll()){.product-card,.build,.bot{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 18%}}
+@media (max-width:980px){
+  .product-card,.bot{grid-template-columns:1fr}
+  .pc-flow{border-left:0;border-top:1px solid var(--rule)}
+  .pipe{border-left:0;border-top:1px solid #2E3A48}
+}
+@media (max-width:720px){
+  .builds{grid-template-columns:1fr}
+  .pc-info,.pc-flow,.bot-info,.pipe{padding:24px}
+  .bot-stats{grid-template-columns:1fr}
+  .bot-stats div + div{border-left:0;border-top:1px solid #2E3A48}
+  .pipe-step{grid-template-columns:34px 1fr}
+  .pipe-step em{display:none}
+}

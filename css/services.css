@@ -1,0 +1,23 @@
+/* services.css — four service columns */
+.services{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.service{position:relative;padding:28px 24px 8px 0}
+.service + .service{padding-left:24px;border-left:1px solid var(--rule)}
+.service::before{content:"";position:absolute;top:-2px;left:0;right:32px;height:2px;background:var(--cleared);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.service + .service::before{left:24px}
+.service:hover::before{transform:scaleX(1)}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.service h3{font-size:24px;letter-spacing:-.02em;margin-bottom:12px}
+.service p{color:var(--muted);font-size:15.5px}
+@supports (animation-timeline:scroll()){.service{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 22%}}
+@media (max-width:1080px) and (min-width:721px){
+  .services{grid-template-columns:repeat(2,1fr)}
+  .service:nth-child(odd){padding-left:0;border-left:0}
+  .service:nth-child(n+3){border-top:1px solid var(--rule)}
+  .service:nth-child(odd)::before{left:0}
+}
+@media (max-width:720px){
+  .services{grid-template-columns:1fr}
+  .service,.service + .service{padding:24px 0 16px;border-left:0}
+  .service + .service{border-top:1px solid var(--rule)}
+  .service + .service::before{left:0}
+}

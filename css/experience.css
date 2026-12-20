@@ -1,0 +1,16 @@
+/* experience.css — job timeline + education */
+.timeline{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.job{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;padding:34px 0;border-bottom:1px solid var(--rule);position:relative}
+.job .when{font:700 15px var(--display)}
+.job .when small{display:block;font:500 14px var(--body);color:var(--muted);margin-top:4px}
+.job .now{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:4px;background:var(--cleared-soft);color:var(--cleared)}
+.job h3{font-size:22px;letter-spacing:-.02em}
+.job .org{color:var(--muted);margin-top:2px}
+.job .products{display:grid;gap:14px;margin-top:18px}
+.job .product{padding-left:16px;border-left:2px solid var(--rule)}
+.job .product b{font-weight:600}
+.job .product p{font-size:15px;color:var(--muted)}
+.job .product a{font-size:14px;font-weight:600;text-decoration:none}
+.edu{display:flex;flex-wrap:wrap;gap:12px 40px;padding-top:24px;font-size:15px;color:var(--muted)}
+.edu b{color:var(--ink);font-weight:600}
+@media (max-width:720px){.job{grid-template-columns:1fr;gap:12px}}
