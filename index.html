@@ -1,202 +1,1056 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Zerolock Systems · .NET backend engineering</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Zerolock Systems: .NET backend engineering for compliance and data-heavy platforms. Performance audits, legacy .NET modernization and compliance platform builds.">
+<title>Zerolock Systems · Full-stack and .NET engineering</title>
+<meta name="description" content="Bharat Kumar Choudhary is a full-stack engineer building web apps, APIs and data platforms in .NET, Python, React and Angular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F7F8FA;color:#0F172A;font-family:Inter,system-ui,sans-serif}
-a{color:#1D4ED8}a:hover{color:#1E3A8A}
-h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0}
+:root{
+  --paper:#F3F5F2;      /* cool ledger paper */
+  --surface:#FFFFFF;
+  --ink:#1B2430;        /* navy ink */
+  --muted:#56616E;
+  --rule:#D3DAD5;
+  --cleared:#0E6B5C;    /* compliance "cleared" green */
+  --cleared-soft:#DCEDE8;
+  --flag:#B7791F;       /* used only for "before" readings */
+  --flag-soft:#F6EBD7;
+  --display:'Schibsted Grotesk',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --wrap:1160px;
+  --chip:#E6EAE7;
+  --band:#1B2430;
+  --on-ink:#FFFFFF;
+  --glow:rgba(14,107,92,.16);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0E141B;--surface:#151E28;--ink:#E8EDF1;--muted:#9AA7B4;--rule:#263240;
+    --cleared:#45C1A5;--cleared-soft:#12352E;--flag:#E3A94F;--flag-soft:#3A2C14;
+    --chip:#1E2934;--band:#0A1016;--on-ink:#0E141B;--glow:rgba(69,193,165,.18);
+  }
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);margin:0;color:var(--ink)}
 p{margin:0}
-@media (max-width:720px){.wrap{padding-left:20px!important;padding-right:20px!important}}
+a{color:var(--cleared);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--cleared);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 40px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px var(--display);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand svg{flex:none}
+nav{display:flex;align-items:center;gap:28px}
+nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:6px;font:600 15px var(--body);text-decoration:none;border:1.5px solid var(--ink);transition:background .15s,color .15s}
+.btn-primary{background:var(--ink);color:var(--on-ink)}
+.btn-primary:hover{background:var(--cleared);border-color:var(--cleared);color:var(--on-ink)}
+.btn-ghost{color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--on-ink)}
+nav .btn{padding:9px 16px;font-size:14px;color:var(--on-ink)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;padding-top:88px;padding-bottom:96px}
+.where{font-size:15px;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:22px}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--cleared);box-shadow:0 0 0 4px var(--cleared-soft)}
+.hero h1{font-size:clamp(40px,5.4vw,66px);line-height:1.02;letter-spacing:-.035em;font-weight:800;max-width:15ch}
+.hero .lede{margin-top:26px;font-size:18px;line-height:1.65;color:var(--muted);max-width:56ch}
+.hero .lede strong{color:var(--ink);font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+/* measurement panel — the one bold element */
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:28px 28px 8px;box-shadow:0 1px 0 var(--rule),0 24px 48px -28px rgba(27,36,48,.35)}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.panel-head h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.panel-head span{font-size:13px;color:var(--muted)}
+.bars{padding:22px 0 6px}
+.bar-row{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:14px;margin-bottom:14px}
+.bar-row small{font-size:13px;color:var(--muted)}
+.track{position:relative;height:38px;border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--rule) calc(10% - 1px) 10%)}
+.fill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;font:700 15px var(--display);transform-origin:left;animation:grow 1.1s cubic-bezier(.2,.7,.2,1) .3s both}
+.fill.before{width:15.6%;background:var(--flag-soft);color:var(--flag);justify-content:flex-start;overflow:visible;white-space:nowrap}
+.fill.after{width:100%;background:var(--cleared);color:var(--on-ink)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bar-caption{font-size:14px;color:var(--muted);padding-bottom:18px}
+.readings{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+.reading{padding:18px 14px 20px 0}
+.reading + .reading{padding-left:16px;border-left:1px solid var(--rule)}
+.reading b{display:block;font:800 30px/1 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.reading b s{font-size:17px;font-weight:600;color:var(--flag);text-decoration-thickness:2px;margin-right:4px}
+.reading p{margin-top:8px;font-size:13px;line-height:1.45;color:var(--muted)}
+
+/* ---------- sections ---------- */
+section.block{padding:96px 0;border-top:1px solid var(--rule)}
+.sec-head{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:end;margin-bottom:52px}
+.sec-head h2{font-size:clamp(32px,3.6vw,44px);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.sec-head p{font-size:17px;color:var(--muted);max-width:56ch}
+
+/* services — three columns divided by rules, not cards */
+.services{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.service{padding:28px 24px 8px 0}
+.service + .service{padding-left:24px;border-left:1px solid var(--rule)}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.chip{font-size:12.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:var(--cleared-soft);color:var(--cleared)}
+.chip.plain{background:var(--chip);color:var(--muted)}
+.service h3{font-size:24px;letter-spacing:-.02em;margin-bottom:12px}
+.service p{color:var(--muted);font-size:15.5px}
+
+/* case studies — ledger rows */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:48px;padding:40px 0;border-top:1px solid var(--rule)}
+.case:first-of-type{border-top:2px solid var(--ink)}
+.case .sector{font-size:14px;color:var(--cleared);font-weight:600;margin-bottom:10px}
+.case h3{font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.case .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.par{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.par dt{font:700 14px var(--display);color:var(--ink);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.par dt::before{content:"";width:10px;height:2px;background:var(--rule)}
+.par div:last-child dt::before{background:var(--cleared)}
+.par dd{margin:0;font-size:15px;color:var(--muted)}
+.par div:last-child dd{color:var(--ink);font-weight:500}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.project{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:30px;display:flex;flex-direction:column}
+.project .sector{font-size:14px;color:var(--muted);margin-bottom:8px}
+.project h3{font-size:24px;letter-spacing:-.02em;margin-bottom:10px}
+.project > p{color:var(--muted);font-size:15.5px}
+.project ul{list-style:none;margin:22px 0 26px;padding:16px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.project li{display:flex;gap:10px;font-size:15px}
+.project li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border-radius:50%;background:var(--cleared-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%230E6B5C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.project a{margin-top:auto;font-weight:600;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.project a:hover{text-decoration:underline}
+
+/* stack + how */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.split h2{font-size:clamp(28px,3vw,36px);letter-spacing:-.03em;font-weight:800;margin-bottom:28px}
+.deflist{margin:0;border-top:2px solid var(--ink)}
+.deflist > div{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.deflist dt{font:700 16px var(--display)}
+.deflist dd{margin:0;color:var(--muted);font-size:15.5px}
+
+/* contact */
+.contact{background:var(--band);color:#E8ECEF;padding:104px 0 0;margin-top:0}
+.contact h2{color:#fff;font-size:clamp(36px,5vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:800;max-width:16ch}
+.contact .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:end}
+.contact p{font-size:18px;color:#B9C2CB;max-width:48ch;margin-top:22px}
+.mail{display:block;font:700 clamp(22px,2.6vw,32px) var(--display);color:#fff;text-decoration:none;letter-spacing:-.02em;border-bottom:2px solid #3A4757;padding-bottom:12px;margin-bottom:22px;word-break:break-all}
+.mail:hover{color:#8FD3C2;border-color:#8FD3C2}
+.contact .ctas{margin-top:0}
+.contact .btn-primary{background:#fff;color:var(--ink);border-color:#fff}
+.contact .btn-primary:hover{background:#8FD3C2;border-color:#8FD3C2;color:var(--ink)}
+.contact .btn-ghost{color:#fff;border-color:#4A5868}
+.contact .btn-ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+.contact :focus-visible{outline-color:#8FD3C2}
+footer{margin-top:96px;border-top:1px solid #2E3A48;padding:26px 0 34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:#8C97A3}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:48px;padding-top:56px}
+  .sec-head,.case,.split,.contact .grid{grid-template-columns:1fr;gap:24px}
+  .case{gap:24px}
+  .split{gap:64px}
+  nav a:not(.btn){display:none}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  section.block{padding:72px 0}
+  .services{grid-template-columns:1fr}
+  .service,.service + .service{padding:24px 0;border-left:0;border-top:1px solid var(--rule)}
+  .service:first-child{border-top:0}
+  .par,.projects{grid-template-columns:1fr}
+  .par{gap:20px}
+  .readings{grid-template-columns:1fr}
+  .reading + .reading{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+  .deflist > div{grid-template-columns:1fr;gap:4px}
+  .project{padding:24px}
+  .hero{padding-top:40px;padding-bottom:72px}
+  .panel{padding:22px 20px 4px}
+  .panel-head{flex-direction:column;gap:2px}
+}
+/* =========================================================
+   MODERN LAYER
+   Everything below is progressive: browsers that lack a
+   feature simply show the static design above.
+   ========================================================= */
+
+/* typography polish */
+h1,h2,h3{text-wrap:balance}
+p,dd,li{text-wrap:pretty}
+::selection{background:var(--cleared);color:var(--on-ink)}
+html{accent-color:var(--cleared);scrollbar-color:var(--rule) transparent}
+.contact .btn-primary{color:#1B2430}
+
+/* ambient hero: faint engineering grid + soft glow behind the panel */
+body{background:
+  radial-gradient(900px 520px at 78% 6%,var(--glow),transparent 70%),
+  var(--paper)}
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-40px -200px 0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+  background-size:44px 44px;opacity:.45;
+  -webkit-mask-image:radial-gradient(ellipse 60% 70% at 70% 35%,#000 10%,transparent 75%);
+          mask-image:radial-gradient(ellipse 60% 70% at 70% 35%,#000 10%,transparent 75%)}
+
+/* glass measurement panel with a hairline gradient border */
+.panel{position:relative;
+  background:color-mix(in srgb,var(--surface) 78%,transparent);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-color:transparent;
+  background-clip:padding-box}
+.panel::before{content:"";position:absolute;inset:-1px;border-radius:11px;padding:1px;pointer-events:none;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--cleared) 70%,transparent),var(--rule) 40%,var(--rule) 70%,color-mix(in srgb,var(--flag) 50%,transparent));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude}
+.fill.after{background:linear-gradient(90deg,color-mix(in srgb,var(--cleared) 75%,var(--ink)),var(--cleared))}
+.fill.after::after{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%) -150% 0/60% 100% no-repeat;
+  animation:sheen 1.4s ease 1.3s both}
+.fill{position:relative}
+@keyframes sheen{to{background-position:250% 0}}
+
+/* live status dot */
+.dot{animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cleared) 45%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+
+/* buttons: arrow nudge + press feedback */
+.btn{transition:background .2s,color .2s,border-color .2s,transform .12s,box-shadow .2s}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn-primary:hover{box-shadow:0 10px 24px -12px var(--cleared)}
+.hero .btn-primary::after,.project a::after{content:"";width:14px;height:14px;flex:none;
+  background:currentColor;transition:transform .2s;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7h9M7.5 3.5 11 7l-3.5 3.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7h9M7.5 3.5 11 7l-3.5 3.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.hero .btn-primary:hover::after,.project a:hover::after{transform:translateX(4px)}
+
+/* nav: animated underline */
+nav a:not(.btn){position:relative}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;
+  background:var(--cleared);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+nav a:not(.btn):hover::after{transform:scaleX(1)}
+
+/* project cards: lift + spotlight that follows the card edge on hover */
+.project{position:relative;overflow:hidden;transition:translate .25s ease,border-color .25s,box-shadow .25s}
+.project::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px 220px at 100% 0%,var(--glow),transparent 70%)}
+.project:hover{translate:0 -4px;border-color:color-mix(in srgb,var(--cleared) 45%,var(--rule));
+  box-shadow:0 22px 40px -26px color-mix(in srgb,var(--ink) 60%,transparent)}
+.project:hover::before{opacity:1}
+.project:has(a:focus-visible){border-color:var(--cleared)}
+
+/* ledger rows highlight the row being read */
+.case{transition:background .25s;border-radius:2px}
+.case:hover .par div:last-child dt::before{width:22px}
+.par dt::before{transition:width .25s}
+.chip{transition:background .2s,color .2s}
+.case:hover .stack .chip{background:var(--cleared-soft);color:var(--cleared)}
+
+/* service columns: top rule grows on hover */
+.service{position:relative}
+.service::before{content:"";position:absolute;top:-2px;left:0;right:32px;height:2px;background:var(--cleared);
+  transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.service + .service::before{left:24px}
+.service:hover::before{transform:scaleX(1)}
+
+/* contact band: soft aurora */
+.contact{position:relative;overflow:hidden;isolation:isolate}
+.contact::before{content:"";position:absolute;z-index:-1;width:720px;height:720px;right:-220px;top:-320px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(69,193,165,.22),transparent);filter:blur(10px)}
+
+/* scroll-driven effects (Chrome/Edge/Safari 26+); others get the static page */
+.progress{position:fixed;inset:0 0 auto;height:3px;z-index:20;transform-origin:left;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--cleared),var(--flag))}
+@supports (animation-timeline:scroll()){
+  .progress{animation:progress linear both;animation-timeline:scroll(root)}
+  @keyframes progress{to{transform:scaleX(1)}}
+
+  header{animation:condense linear both;animation-timeline:scroll(root);animation-range:0 160px}
+  @keyframes condense{to{box-shadow:0 8px 24px -16px color-mix(in srgb,var(--ink) 50%,transparent);
+    background:color-mix(in srgb,var(--surface) 80%,transparent)}}
+
+  .sec-head,.service,.case,.project,.deflist > div{
+    animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+  @keyframes reveal{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+}
+
+/* experience timeline */
+.timeline{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.job{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;padding:34px 0;border-bottom:1px solid var(--rule);position:relative}
+.job .when{font:700 15px var(--display);color:var(--ink)}
+.job .when small{display:block;font:500 14px var(--body);color:var(--muted);margin-top:4px}
+.job .now{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:4px;background:var(--cleared-soft);color:var(--cleared)}
+.job h3{font-size:22px;letter-spacing:-.02em}
+.job .org{color:var(--muted);margin-top:2px}
+.job .products{display:grid;gap:14px;margin-top:18px}
+.job .product{padding-left:16px;border-left:2px solid var(--rule)}
+.job .product b{font-weight:600}
+.job .product p{font-size:15px;color:var(--muted)}
+.job .product a{font-size:14px;font-weight:600;text-decoration:none}
+.edu{display:flex;flex-wrap:wrap;gap:12px 40px;padding:24px 0 0;color:var(--muted);font-size:15px}
+.edu b{color:var(--ink);font-weight:600}
+@media (max-width:720px){.job{grid-template-columns:1fr;gap:12px}}
+
+/* =========================================================
+   FEATURED BUILD (WPF) + WEBSITES & PRODUCTS
+   ========================================================= */
+
+/* featured WPF build */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:start;border-top:2px solid var(--ink);padding-top:40px}
+.feature .sector{font-size:14px;color:var(--cleared);font-weight:600;margin-bottom:10px}
+.feature h3{font-size:clamp(28px,3vw,38px);line-height:1.08;letter-spacing:-.03em}
+.feature .summary{margin-top:18px;font-size:17px;color:var(--muted);max-width:52ch}
+.feature .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.outcome{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:10px;background:var(--surface);overflow:hidden}
+.outcome div{padding:16px}
+.outcome div + div{border-left:1px solid var(--rule)}
+.outcome b{display:block;font:800 22px/1.1 var(--display);letter-spacing:-.02em}
+.outcome span{display:block;margin-top:6px;font-size:13px;color:var(--muted);line-height:1.4}
+
+/* app window mock with the enrollment flow */
+.appwin{background:var(--surface);border:1px solid var(--rule);border-radius:12px;box-shadow:0 30px 60px -36px rgba(27,36,48,.45);overflow:hidden}
+.appbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--paper) 60%,var(--surface));font-size:13px;color:var(--muted)}
+.appbar i{width:10px;height:10px;border-radius:50%;background:var(--rule)}
+.appbar strong{margin-left:6px;color:var(--ink);font-weight:600}
+.flow{list-style:none;margin:0;padding:22px;display:grid;gap:0;counter-reset:step}
+.flow li{position:relative;display:grid;grid-template-columns:40px 1fr;gap:16px;padding:0 0 22px}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--cleared-soft);color:var(--cleared);font:800 16px var(--display);position:relative;z-index:1}
+.flow li::after{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--rule)}
+.flow li:last-child::after{display:none}
+.flow li:last-child::before{background:var(--cleared);color:var(--on-ink)}
+.flow h4{margin:8px 0 4px;font:700 16px var(--display);color:var(--ink)}
+.flow p{font-size:14.5px;color:var(--muted)}
+
+.decisions{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.decision{border-top:2px solid var(--cleared);padding-top:18px}
+.decision h4{margin:0 0 8px;font:700 18px var(--display);letter-spacing:-.01em}
+.decision p{font-size:15px;color:var(--muted)}
+
+/* websites & products */
+.builds{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.build{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);border-radius:12px;overflow:hidden;transition:translate .25s ease,box-shadow .25s,border-color .25s}
+.build:hover{translate:0 -4px;border-color:color-mix(in srgb,var(--cleared) 45%,var(--rule));box-shadow:0 24px 44px -30px color-mix(in srgb,var(--ink) 60%,transparent)}
+.shot{--a:var(--cleared);--b:var(--cleared-soft);aspect-ratio:16/9;background:var(--b);padding:18px 22px 0;border-bottom:1px solid var(--rule)}
+.browser{height:100%;background:var(--surface);border-radius:8px 8px 0 0;box-shadow:0 -1px 0 var(--rule),0 18px 30px -20px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column}
+.browser .chrome{display:flex;align-items:center;gap:5px;padding:8px 10px;border-bottom:1px solid var(--rule)}
+.browser .chrome i{width:7px;height:7px;border-radius:50%;background:var(--rule)}
+.browser svg.screen{display:block;width:100%;flex:1;min-height:0}
+.browser .chrome span{margin-left:8px;flex:1;height:14px;border-radius:7px;background:var(--chip);font-size:9.5px;line-height:14px;padding:0 8px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.mock{flex:1;padding:14px;display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-content:start}
+.mock .h{height:12px;border-radius:3px;background:var(--ink);opacity:.85;grid-column:1/-1;width:62%}
+.mock .l{height:6px;border-radius:3px;background:var(--rule)}
+.mock .l.s{width:70%}
+.mock .btnm{width:46%;height:14px;border-radius:4px;background:var(--a);margin-top:4px}
+.mock .img{grid-row:2/6;grid-column:2;border-radius:6px;background:linear-gradient(135deg,var(--a),var(--b))}
+.mock .row3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.mock .row3 i{height:34px;border-radius:5px;background:var(--b);border:1px solid var(--rule)}
+.v2{--a:#3B5BDB;--b:#E3E9FF}
+.v3{--a:#B7791F;--b:#F8EBD3}
+.v4{--a:#C2255C;--b:#FBE3EC}
+@media (prefers-color-scheme:dark){
+  .v2{--b:#1B2440}.v3{--b:#3A2C14}.v4{--b:#3A1626}
+}
+.build-body{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.build .kind{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.build h3{font-size:23px;letter-spacing:-.02em;margin-bottom:10px}
+.build p{font-size:15.5px;color:var(--muted)}
+.did{list-style:none;padding:0;margin:16px 0 18px;display:flex;flex-wrap:wrap;gap:6px}
+.did li{font-size:12.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:var(--chip);color:var(--muted)}
+.build .links{margin-top:auto;display:flex;gap:18px;flex-wrap:wrap}
+.build .links a{font-weight:600;text-decoration:none}
+.build .links a:hover{text-decoration:underline}
+
+/* trading bot — wide card */
+.bot{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);background:var(--band);color:#E8ECEF;border-radius:14px;overflow:hidden}
+.bot-info{padding:34px}
+.bot .kind{font-size:13.5px;color:#8FD3C2;font-weight:600;margin-bottom:10px}
+.bot h3{color:#fff;font-size:clamp(26px,2.6vw,32px);letter-spacing:-.025em;line-height:1.1}
+.bot p{color:#B9C2CB;margin-top:14px;font-size:15.5px}
+.bot .did li{background:#263240;color:#C9D2DA}
+.pipe{padding:34px;border-left:1px solid #2E3A48;display:grid;gap:10px;align-content:center;background:linear-gradient(160deg,rgba(143,211,194,.08),transparent 60%)}
+.pipe-step{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:14px;padding:14px 16px;border:1px solid #2E3A48;border-radius:10px;background:rgba(255,255,255,.03);position:relative}
+.pipe-step + .pipe-step::before{content:"";position:absolute;left:32px;top:-11px;height:10px;width:2px;background:#3A4757}
+.pipe-step .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#12352E;color:#8FD3C2}
+.pipe-step b{display:block;color:#fff;font:700 15px var(--display)}
+.pipe-step small{display:block;color:#8C97A3;font-size:13px}
+.pipe-step em{font-style:normal;font-size:12px;color:#8FD3C2;border:1px solid #2E5A50;border-radius:999px;padding:2px 8px}
+/* own products */
+.product-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-bottom:22px;box-shadow:0 30px 60px -44px rgba(27,36,48,.5)}
+.pc-info{padding:34px}
+.pc-info .kind{font-size:13.5px;color:var(--cleared);font-weight:600;margin-bottom:10px}
+.pc-info h3{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.025em;line-height:1.1}
+.pc-info > p{color:var(--muted);margin-top:14px;font-size:15.5px}
+.apps{display:grid;gap:10px;margin-top:20px}
+.apps div{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:12px 14px;border-radius:8px;background:color-mix(in srgb,var(--paper) 70%,var(--surface))}
+.apps b{font:700 15px var(--display)}
+.apps span{font-size:14px;color:var(--muted)}
+.pc-info .links{margin-top:18px}
+.pc-info .links a{font-weight:600;text-decoration:none}
+.pc-flow{margin:0;padding:34px;border-left:1px solid var(--rule);background:linear-gradient(160deg,var(--cleared-soft),transparent 55%)}
+.pc-flow figcaption{font:700 14px var(--display);margin-bottom:16px}
+.track-steps{list-style:none;margin:0;padding:0}
+.track-steps li{position:relative;padding:0 0 14px 28px}
+.track-steps li::before{content:"";position:absolute;left:4px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--cleared)}
+.track-steps li::after{content:"";position:absolute;left:9px;top:20px;bottom:0;width:2px;background:var(--rule)}
+.track-steps li:last-child::after{display:none}
+.track-steps li.you::before{background:var(--flag);border-color:var(--flag)}
+.track-steps li.done::before{background:var(--cleared)}
+.track-steps b{display:block;font:700 15px var(--display)}
+.track-steps span{display:block;font-size:13.5px;color:var(--muted);line-height:1.45}
+.pc-eng{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+.pc-eng div{padding:24px 28px}
+.pc-eng div + div{border-left:1px solid var(--rule)}
+.pc-eng h4{margin:0 0 6px;font:700 16px var(--display)}
+.pc-eng p{font-size:14.5px;color:var(--muted)}
+.bot-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;border:1px solid #2E3A48;border-radius:10px}
+.bot-stats div{padding:14px}
+.bot-stats div + div{border-left:1px solid #2E3A48}
+.bot-stats b{display:block;color:#fff;font:800 22px/1.1 var(--display);letter-spacing:-.02em}
+.bot-stats span{display:block;margin-top:4px;font-size:12.5px;color:#8C97A3;line-height:1.35}
+.bot p.honest{font-size:14px;color:#8FD3C2;border-left:2px solid #2E5A50;padding-left:12px}
+.sub-head{margin-top:72px;font-size:clamp(26px,2.8vw,34px);letter-spacing:-.03em;font-weight:800}
+.sub-lede{color:var(--muted);max-width:64ch;margin:10px 0 28px;font-size:16.5px}
+@supports (animation-timeline:scroll()){
+  .product-card{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 18%}
+}
+@media (max-width:980px){
+  .product-card{grid-template-columns:1fr}
+  .pc-flow{border-left:0;border-top:1px solid var(--rule)}
+  .pc-eng{grid-template-columns:1fr}
+  .pc-eng div + div{border-left:0;border-top:1px solid var(--rule)}
+}
+@media (max-width:720px){
+  .pc-info,.pc-flow{padding:24px}
+  .apps div{grid-template-columns:1fr;gap:2px}
+  .bot-stats{grid-template-columns:1fr}
+  .bot-stats div + div{border-left:0;border-top:1px solid #2E3A48}
+}
+
+.pc-teaser{display:grid;gap:12px;align-content:center;position:relative}
+.teaser-tile{padding:16px 18px;border-radius:10px;background:var(--surface);border:1px solid var(--rule)}
+.teaser-tile b{display:block;font:700 16px var(--display)}
+.teaser-tile span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+/* concept tag */
+.concept{display:inline-block;margin-right:8px;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:4px;border:1px solid var(--rule);color:var(--muted);background:var(--surface)}
+.concept.dark{border-color:#3A4757;background:transparent;color:#C9D2DA}
+.feats{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:14.5px}
+.feats .feat{display:flex;gap:8px;align-items:center}
+.feats .feat::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cleared);flex:none}
+
+@supports (animation-timeline:scroll()){
+  .feature,.decision,.build,.bot{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+}
+@media (max-width:1080px) and (min-width:721px){
+  .services{grid-template-columns:repeat(2,1fr)}
+  .service:nth-child(odd){padding-left:0;border-left:0}
+  .service:nth-child(n+3){border-top:1px solid var(--rule)}
+  .service:nth-child(odd)::before{left:0}
+}
+@media (max-width:980px){
+  .feature,.bot{grid-template-columns:1fr}
+  .pipe{border-left:0;border-top:1px solid #2E3A48}
+  .decisions{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .builds{grid-template-columns:1fr}
+  .outcome{grid-template-columns:1fr}
+  .outcome div + div{border-left:0;border-top:1px solid var(--rule)}
+  .bot-info,.pipe{padding:24px}
+  .pipe-step{grid-template-columns:34px 1fr}
+  .pipe-step em{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .progress{display:none}
+}
 </style>
 </head>
 <body>
-<div style="width: 100%; min-height: 100vh; background: #F7F8FA">
+<div class="progress" aria-hidden="true"></div>
 
-<header style="border-bottom: 1px solid #E2E8F0; background: #FFFFFF">
-<div class="wrap" style="max-width: 1120px; margin: 0 auto; padding: 18px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<a href="#top" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: #0F172A; text-decoration: none">Zerolock Systems</a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; font-weight: 500">
-<a href="#services" style="color: #334155; text-decoration: none">Services</a>
-<a href="#work" style="color: #334155; text-decoration: none">Case studies</a>
-<a href="#projects" style="color: #334155; text-decoration: none">Projects</a>
-<a href="#how" style="color: #334155; text-decoration: none">How I work</a>
-<a href="#contact" style="color: #334155; text-decoration: none">Contact</a>
-</nav>
-</div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Zerolock Systems, back to top">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#1B2430" stroke="#3A4757"/><path d="M8 8.5h10L8 17.5h10" fill="none" stroke="#8FD3C2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Zerolock Systems
+    </a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#work">Case studies</a>
+      <a href="#experience">Experience</a>
+      <a href="#builds">Builds</a>
+      <a href="#projects">Projects</a>
+      <a href="#how">How I work</a>
+      <a class="btn btn-primary" href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
-<section id="top" class="wrap" style="max-width: 1120px; margin: 0 auto; padding: 96px 40px 72px; display: flex; flex-direction: column; gap: 28px">
-<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1D4ED8">Zerolock Systems · .NET backend engineering · Gurgaon, India · Remote worldwide</p>
-<h1 style="font-size: clamp(40px, 6vw, 68px); line-height: 1.05; letter-spacing: -0.02em; max-width: 900px">I make .NET systems for compliance and data-heavy platforms faster and more reliable.</h1>
-<p style="font-size: 20px; line-height: 1.55; color: #334155; max-width: 720px">I’m Bharat Kumar Choudhary, founder of Zerolock Systems, with 4+ years building microservices, data pipelines and screening platforms in C#, ASP.NET Core, PostgreSQL, Kafka and Kubernetes. Most recently I scaled an adverse media screening pipeline from 2M to 12.8M articles a day.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
-<a href="mailto:hello@zerolocksystems.help?subject=20-minute%20call" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; background: #1D4ED8; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">Book a 20-minute call</a>
-<a href="#work" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-weight: 600; font-size: 16px; text-decoration: none">See case studies</a>
-</div>
+<main>
+  <section id="top" class="wrap hero">
+    <div>
+      <p class="where"><span class="dot" aria-hidden="true"></span>Full-stack engineer: .NET, Python, React and Angular. Based in Gurgaon, India, working remotely worldwide</p>
+      <h1>I build web apps and data platforms end to end, and make them fast and reliable.</h1>
+      <p class="lede">I’m <strong>Bharat Kumar Choudhary</strong>, founder of Zerolock Systems, a full-stack engineer with 4+ years building web apps, APIs, microservices and data pipelines. I work across the stack: C#/.NET (Core and MVC) and Python on the back end, React and Angular on the front end, PostgreSQL and SQL Server underneath, deployed with Docker and Kubernetes on AWS or Azure. Most recently I scaled an adverse media screening pipeline from 2M to 12.8M articles a day.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="mailto:hello@zerolocksystems.help?subject=20-minute%20call">Book a 20-minute call</a>
+        <a class="btn btn-ghost" href="#work">See case studies</a>
+      </div>
+    </div>
+
+    <figure class="panel" aria-labelledby="panel-title" style="margin:0">
+      <div class="panel-head">
+        <h2 id="panel-title">Adverse media pipeline</h2>
+        <span>Articles processed per day</span>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><small>Before</small><div class="track"><div class="fill before num">2M</div></div></div>
+        <div class="bar-row"><small>After</small><div class="track"><div class="fill after num">12.8M</div></div></div>
+      </div>
+      <p class="bar-caption">Same platform, re-architected around Kafka and a single-writer queue.</p>
+      <div class="readings">
+        <div class="reading"><b class="num">6.4x</b><p>more daily throughput</p></div>
+        <div class="reading"><b class="num">0</b><p>PostgreSQL deadlocks after the redesign</p></div>
+        <div class="reading"><b class="num"><s>60 s</s>10 s</b><p>idle time between batches</p></div>
+      </div>
+    </figure>
+  </section>
+
+  <section id="services" class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Services</h2>
+        <p>Four fixed-scope offers. Each starts with a free 20-minute call and a written quote.</p>
+      </div>
+      <div class="services">
+        <article class="service">
+          <div class="terms"><span class="chip">Per project</span><span class="chip plain">Fixed price</span></div>
+          <h3>Full-stack web apps</h3>
+          <p>Websites, portals and dashboards built end to end: React or Angular front ends, .NET or Python back ends, PostgreSQL or SQL Server, deployed on AWS or Azure.</p>
+        </article>
+        <article class="service">
+          <div class="terms"><span class="chip">2 weeks</span><span class="chip plain">Fixed price</span></div>
+          <h3>Performance audit</h3>
+          <p>Slow pipelines, Kafka lag, PostgreSQL or SQL Server deadlocks, batch jobs that crawl. I measure each stage at p50, p95 and p99, find the bottlenecks and hand you a written plan with the fixes ranked by impact.</p>
+        </article>
+        <article class="service">
+          <div class="terms"><span class="chip">Per service</span><span class="chip plain">Fixed price</span></div>
+          <h3>Legacy .NET modernization</h3>
+          <p>ADO.NET, ASP.NET MVC or .NET Framework apps moved to modern .NET with Entity Framework, Docker and Kubernetes on AWS or Azure. One service first, so you see results before committing to more.</p>
+        </article>
+        <article class="service">
+          <div class="terms"><span class="chip">Monthly</span><span class="chip plain">Dedicated hours</span></div>
+          <h3>Compliance platform builds</h3>
+          <p>Screening, background-check, KYC/AML and document workflow features built end to end: .NET APIs, event-driven microservices and React front ends, by an engineer who already knows the domain.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Case studies</h2>
+        <p>Client work, each written up as the problem, what I changed, and what it measurably did.</p>
+      </div>
+
+      <article class="case">
+        <div>
+          <p class="sector">RegTech, financial crime compliance, 2026</p>
+          <h3>Adverse media screening pipeline: 2M to 12.8M articles a day</h3>
+          <div class="stack"><span class="chip plain">.NET Core</span><span class="chip plain">PostgreSQL</span><span class="chip plain">Kafka</span><span class="chip plain">gRPC</span><span class="chip plain">Docker</span><span class="chip plain">Kubernetes</span><span class="chip plain">AWS</span><span class="chip plain">Azure</span></div>
+        </div>
+        <dl class="par">
+          <div><dt>Problem</dt><dd>A multi-language ETL pipeline couldn't keep up with daily news volume, and database deadlocks stalled ingestion.</dd></div>
+          <div><dt>Approach</dt><dd>Rebuilt it as a Kafka producer–consumer design over 28 partitions, split into three independently deployable .NET services (ingestion, deduplication, storage writer) over gRPC and REST. Writes go through a single-writer queue with retry and backoff, and storage writes run on an async worker with back-pressure.</dd></div>
+          <div><dt>Result</dt><dd>6.4x throughput, zero deadlocks, batch idle time cut from 1 minute to 10 seconds, a ~3 minute wait per batch removed, and self-healing consumers on Kubernetes. Every change was measured at p50, p95 and p99 per stage.</dd></div>
+        </dl>
+      </article>
+
+      <article class="case">
+        <div>
+          <p class="sector">US compliance screening, education and healthcare</p>
+          <h3>Screening platform for students in clinical programs</h3>
+          <div class="stack"><span class="chip plain">ASP.NET MVC</span><span class="chip plain">.NET Core</span><span class="chip plain">React</span><span class="chip plain">Entity Framework</span><span class="chip plain">SQL Server</span><span class="chip plain">Kafka</span></div>
+        </div>
+        <dl class="par">
+          <div><dt>Problem</dt><dd>Universities and healthcare programs needed one place to track background checks, drug screenings, immunizations and clinical placement documents.</dd></div>
+          <div><dt>Approach</dt><dd>Built full-stack features for all four record types with ASP.NET MVC, .NET Core and React, connected 6 SOA microservices over REST and Kafka, moved data access from ADO.NET to Entity Framework, and containerised the services with Docker on Kubernetes across AWS and Azure.</dd></div>
+          <div><dt>Result</dt><dd>Less boilerplate across 6 services, faster delivery, and consistent screens built with a team of 4 front-end developers.</dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ FEATURED BUILD: WPF BIOMETRIC ENROLLMENT ============ -->
+  <section id="featured" class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Featured build</h2>
+        <p>A desktop app built from an empty solution to FBI-accepted submissions: hardware capture, a custom file format engine and a UI that never freezes.</p>
+      </div>
+
+      <div class="feature">
+        <div>
+          <p class="sector">Biometrics, desktop</p>
+          <h3>TrustScan: biometric enrollment app with FBI-compliant NIST output</h3>
+          <p class="summary">Applicant enrollment needed fingerprint, photo and signature capture, and output files the FBI would accept. I built the WPF/MVVM app from scratch in 4 modules (fingerprint, photo and signature capture, and finger annotation), plus a custom EBTS-compliant NIST file generation engine, with async capture to keep the UI responsive.</p>
+          <div class="stack"><span class="chip plain">WPF</span><span class="chip plain">C#</span><span class="chip plain">XAML</span><span class="chip plain">MVVM</span><span class="chip plain">Hardware SDK</span><span class="chip plain">EBTS/NIST</span><span class="chip plain">Cryptography</span></div>
+
+          <div class="outcome">
+            <div><b>FBI + CBI</b><span>submissions accepted</span></div>
+            <div><b>4 modules</b><span>built from scratch on MVVM</span></div>
+            <div><b>Async</b><span>capture with image validation and memory optimisation</span></div>
+          </div>
+        </div>
+
+        <figure class="appwin" style="margin:0" aria-label="How the enrollment app works, step by step">
+          <div class="appbar"><i></i><i></i><i></i><strong>Applicant enrollment</strong></div>
+          <ol class="flow">
+            <li><div><h4>Fingerprint capture</h4><p>Prints read from the scanner through the hardware SDK (DLL), with async/await capture and image validation so the operator's screen never freezes.</p></div></li>
+            <li><div><h4>Finger annotation</h4><p>Each finger in the record is annotated before the file is built.</p></div></li>
+            <li><div><h4>Photo capture</h4><p>The applicant's photo is taken, validated and attached to the same enrollment record.</p></div></li>
+            <li><div><h4>Signature capture</h4><p>The applicant signs, and the signature is stored with the prints and photo.</p></div></li>
+            <li><div><h4>NIST file built and submitted</h4><p>My custom engine packages everything into an EBTS-compliant NIST file, accepted by the FBI and CBI.</p></div></li>
+          </ol>
+        </figure>
+      </div>
+
+      <div class="decisions">
+        <div class="decision">
+          <h4>MVVM from day one</h4>
+          <p>Views, view models and device logic kept apart, so each module (fingerprint, photo, signature and finger annotation) could be built and tested on its own.</p>
+        </div>
+        <div class="decision">
+          <h4>Async hardware capture</h4>
+          <p>Scanner and camera calls run with async/await off the UI thread, backed by image validation and memory optimisation, so the operator can keep working while a device is busy.</p>
+        </div>
+        <div class="decision">
+          <h4>A NIST engine of my own</h4>
+          <p>A custom engine writes EBTS-compliant NIST files. With a team of 4 engineers I also fixed production issues in image corruption, stream handling and cryptographic transforms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience" class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Experience</h2>
+        <p>4+ years shipping full-stack and backend work: news screening for financial crime, background screening for US universities and healthcare programs, and biometric enrollment.</p>
+      </div>
+      <ol class="timeline">
+        <li class="job">
+          <div class="when">May 2026 – present<small>Gurgaon, India</small><span class="now">Current role</span></div>
+          <div>
+            <h3>Senior Software Development Engineer I</h3>
+            <p class="org">ZIGRAM Data Technology</p>
+            <div class="products">
+              <div class="product"><b>SATOC</b>, adverse media screening for financial crime compliance, delivered to a RegTech client
+                <p>Scaled daily ingestion 6.4x to 12.8M articles, split the pipeline into 3 microservices, cut deadlocks to zero and kept database records and file storage in sync with stored-procedure reconciliation.</p>
+                <a href="#work">Read the case study</a></div>
+            </div>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">Jul 2022 – Apr 2026<small>3 years 10 months</small></div>
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="org">Intersoft Data Labs</p>
+            <div class="products">
+              <div class="product"><b>American DataBank</b> (now DISA), US compliance screening for universities and healthcare programs
+                <p>Full-stack features for 4 student record types across 6 SOA microservices, React UI modules wired to .NET Web APIs, and SQL Server stored procedures tuned for consistency and speed.</p>
+                <a href="#work">Read the case study</a></div>
+              <div class="product"><b>TrustScan</b>, biometric enrollment and NIST transmission desktop app
+                <p>A WPF/MVVM app built from scratch in 4 modules, with a custom NIST engine whose submissions are accepted by the FBI and CBI.</p>
+                <a href="#featured">See the full build</a></div>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <div class="edu">
+        <span><b>MCA</b>, Maharishi Dayanand University, 2023</span>
+        <span><b>BCA</b>, Maharishi Dayanand University, 2021</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCTS I'VE BUILT ============ -->
+  <section id="builds" class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Products I've built</h2>
+        <p>Products I've designed and built end to end on my own: a delivery platform in .NET and React, and an automated trading system in Python.</p>
+      </div>
+
+      <!-- Delivery platform (details kept private until launch) -->
+      <article class="product-card">
+        <div class="pc-info">
+          <p class="kind"><span class="concept">Own product</span>Delivery · private codebase</p>
+          <h3>On-demand delivery platform</h3>
+          <p>A real-time delivery product I'm building end to end, with separate apps for customers, riders and operations, plus live tracking. The details are private, but I'm happy to talk through the engineering on a call.</p>
+          <ul class="did"><li>.NET 10</li><li>SignalR</li><li>EF Core</li><li>PostgreSQL</li><li>React 19</li><li>TypeScript</li><li>Tailwind</li><li>Google Maps</li><li>JWT</li><li>xUnit</li></ul>
+          <div class="links"><a href="mailto:hello@zerolocksystems.help?subject=Delivery%20platform%20walkthrough">Ask for a walkthrough</a></div>
+        </div>
+        <div class="pc-flow pc-teaser" aria-label="What the platform includes">
+          <div class="teaser-tile"><b>3 apps, one codebase</b><span>Customer, rider and admin experiences with role-based access</span></div>
+          <div class="teaser-tile"><b>Real time</b><span>Live updates and map tracking pushed over SignalR</span></div>
+          <div class="teaser-tile"><b>Built to be tested</b><span>Core business rules covered by automated tests</span></div>
+        </div>
+      </article>
+
+      <!-- Trading bot -->
+      <article class="bot">
+        <div class="bot-info">
+          <p class="kind"><span class="concept dark">Own product</span>Algorithmic trading · Python</p>
+          <h3>Automated trading system for NSE stocks and crypto</h3>
+          <p>A swing-trading bot for a Zerodha account through the Kite Connect API, plus a separate Binance crypto bot. It trades a 10/30-day EMA crossover with a 200-day trend filter, ATR-based stops and targets, and a candle and chart-pattern scanner, all run from a password-protected Streamlit dashboard.</p>
+          <div class="bot-stats">
+            <div><b>10 yrs</b><span>backtested with costs and slippage</span></div>
+            <div><b>463</b><span>Nifty 500 stocks tested</span></div>
+            <div><b>3 modes</b><span>paper, dry run and live</span></div>
+          </div>
+          <p class="honest">Every backtest is benchmarked against simply buying and holding, and the project reports openly where the strategy falls short.</p>
+          <ul class="did"><li>Python</li><li>Kite Connect</li><li>Binance API</li><li>pandas</li><li>PostgreSQL</li><li>Streamlit</li><li>pytest</li><li>Linux service</li></ul>
+          <div class="links" style="margin-top:6px"><a href="mailto:hello@zerolocksystems.help?subject=Trading%20system%20walkthrough" style="color:#8FD3C2">Ask for a walkthrough</a></div>
+        </div>
+        <div class="pipe" aria-label="How the trading system works">
+          <div class="pipe-step"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 13l4-4 3 3 7-7"/></svg></span><div><b>Market data</b><small>Daily candles with retry, stale-feed and partial-candle guards</small></div><em>read</em></div>
+          <div class="pipe-step"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M9 6v3l2 2"/></svg></span><div><b>Signal</b><small>EMA crossover, trend filter, pattern scanner, fundamentals check</small></div><em>decide</em></div>
+          <div class="pipe-step"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 2l6 3v4c0 4-3 6-6 7-3-1-6-3-6-7V5z"/></svg></span><div><b>Risk</b><small>ATR stop-loss, exposure caps, daily loss and trade-count breakers</small></div><em>guard</em></div>
+          <div class="pipe-step"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9h10M10 5l4 4-4 4"/></svg></span><div><b>Execution</b><small>Orders only in market hours, after dashboard approval for large buys</small></div><em>act</em></div>
+          <div class="pipe-step"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 3h10v12H4zM7 7h4M7 10h4"/></svg></span><div><b>State &amp; audit</b><small>Postgres that fails closed, run locks, reconciled with the broker every cycle</small></div><em>record</em></div>
+        </div>
+      </article>
+
+      <h3 class="sub-head">Concept builds</h3>
+      <p class="sub-lede">Sample products in other stacks, showing how I'd take common projects from idea to deployment. They're concepts, not client work. If one is close to what you need, I can scope it for you.</p>
+
+      <div class="builds">
+        <article class="build">
+          <div class="shot "><div class="browser"><div class="chrome"><i></i><i></i><i></i><span>Concept · storefront</span></div>
+            <svg class="screen" viewBox="0 0 600 300" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif" role="img" aria-label="Storefront concept screen">
+<rect width="600" height="300" fill="#FAFBFA"/>
+<rect width="600" height="40" fill="#fff"/><line x1="0" y1="40" x2="600" y2="40" stroke="#E3E8E5"/>
+<text x="18" y="26" font-size="15" font-weight="800" fill="#0E6B5C">Kraft&amp;Co</text>
+<rect x="150" y="11" width="250" height="19" rx="9.5" fill="#F1F4F2"/><circle cx="163" cy="20.5" r="4" fill="none" stroke="#8A958F" stroke-width="1.5"/><text x="174" y="24.5" font-size="9" fill="#8A958F">Search mugs, planters, lamps…</text>
+<text x="470" y="24" font-size="9.5" fill="#56616E">Account</text>
+<path d="M540 15h4l3 11h11l2-8h-14" fill="none" stroke="#1B2430" stroke-width="1.6" stroke-linejoin="round"/><circle cx="548" cy="29" r="1.6" fill="#1B2430"/><circle cx="556" cy="29" r="1.6" fill="#1B2430"/>
+<circle cx="563" cy="13" r="6" fill="#0E6B5C"/><text x="563" y="16" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="18" y="64" font-size="10" font-weight="700" fill="#1B2430">Filters</text>
+<g font-size="8.5" fill="#56616E"><rect x="18" y="74" width="9" height="9" rx="2" fill="#0E6B5C"/><path d="M20 78.5l2 2 3.5-4" stroke="#fff" stroke-width="1.3" fill="none"/><text x="32" y="81.5">Kitchen</text>
+<rect x="18" y="90" width="9" height="9" rx="2" fill="none" stroke="#C5CDC8"/><text x="32" y="97.5">Garden</text>
+<rect x="18" y="106" width="9" height="9" rx="2" fill="#0E6B5C"/><path d="M20 110.5l2 2 3.5-4" stroke="#fff" stroke-width="1.3" fill="none"/><text x="32" y="113.5">Lighting</text>
+<text x="18" y="138" font-size="10" font-weight="700" fill="#1B2430">Price</text>
+<rect x="18" y="148" width="90" height="3" rx="1.5" fill="#E3E8E5"/><rect x="30" y="148" width="55" height="3" rx="1.5" fill="#0E6B5C"/><circle cx="30" cy="149.5" r="4.5" fill="#fff" stroke="#0E6B5C" stroke-width="1.5"/><circle cx="85" cy="149.5" r="4.5" fill="#fff" stroke="#0E6B5C" stroke-width="1.5"/>
+<text x="18" y="168">₹200 – ₹1,500</text></g>
+<text x="130" y="64" font-size="13" font-weight="800" fill="#1B2430">New arrivals</text><text x="582" y="64" font-size="8.5" fill="#56616E" text-anchor="end">Sort: Popular ▾</text>
+<g>
+<rect x="130" y="74" width="140" height="106" rx="8" fill="#fff" stroke="#E3E8E5"/><rect x="138" y="82" width="124" height="58" rx="5" fill="#DCEDE8"/>
+<path d="M183 98h30v26a6 6 0 0 1-6 6h-18a6 6 0 0 1-6-6z" fill="#0E6B5C"/><path d="M213 104h5a6 6 0 0 1 0 12h-5" fill="none" stroke="#0E6B5C" stroke-width="3"/>
+<text x="138" y="154" font-size="9.5" font-weight="700" fill="#1B2430">Stoneware mug</text><text x="138" y="169" font-size="10" font-weight="800" fill="#0E6B5C">₹499</text>
+<rect x="222" y="159" width="40" height="15" rx="7.5" fill="#1B2430"/><text x="242" y="169.5" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">Add</text>
+<rect x="286" y="74" width="140" height="106" rx="8" fill="#fff" stroke="#E3E8E5"/><rect x="294" y="82" width="124" height="58" rx="5" fill="#F3EBDD"/>
+<path d="M340 116h32l-4 18h-24z" fill="#B7791F"/><path d="M356 116c-10-6-12-16-6-22 4 6 6 12 6 22zm0 0c8-8 16-8 20-4-6 2-12 4-20 4z" fill="#2F7D4F"/>
+<text x="294" y="154" font-size="9.5" font-weight="700" fill="#1B2430">Terracotta planter</text><text x="294" y="169" font-size="10" font-weight="800" fill="#0E6B5C">₹749</text>
+<rect x="378" y="159" width="40" height="15" rx="7.5" fill="#1B2430"/><text x="398" y="169.5" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">Add</text>
+<rect x="442" y="74" width="140" height="106" rx="8" fill="#fff" stroke="#E3E8E5"/><rect x="450" y="82" width="124" height="58" rx="5" fill="#E8ECF6"/>
+<path d="M498 96h28l8 18h-44z" fill="#3B5BDB"/><rect x="510" y="114" width="4" height="16" fill="#56616E"/><rect x="500" y="130" width="24" height="4" rx="2" fill="#56616E"/>
+<text x="450" y="154" font-size="9.5" font-weight="700" fill="#1B2430">Linen desk lamp</text><text x="450" y="169" font-size="10" font-weight="800" fill="#0E6B5C">₹1,299</text>
+<rect x="534" y="159" width="40" height="15" rx="7.5" fill="#1B2430"/><text x="554" y="169.5" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">Add</text>
+<rect x="130" y="192" width="140" height="100" rx="8" fill="#fff" stroke="#E3E8E5"/><rect x="138" y="200" width="124" height="58" rx="5" fill="#FBE3EC"/><circle cx="200" cy="229" r="18" fill="#C2255C"/><circle cx="200" cy="229" r="8" fill="#FBE3EC"/>
+<rect x="286" y="192" width="140" height="100" rx="8" fill="#fff" stroke="#E3E8E5"/><rect x="294" y="200" width="124" height="58" rx="5" fill="#DCEDE8"/><rect x="330" y="214" width="52" height="34" rx="4" fill="#0E6B5C"/><rect x="336" y="220" width="40" height="22" rx="2" fill="#DCEDE8"/>
+<rect x="442" y="192" width="140" height="100" rx="8" fill="#fff" stroke="#E3E8E5"/><rect x="450" y="200" width="124" height="58" rx="5" fill="#F3EBDD"/><ellipse cx="512" cy="238" rx="26" ry="8" fill="#B7791F"/><path d="M490 236c0-16 10-24 22-24s22 8 22 24" fill="#D9A441"/>
+</g>
+<rect x="390" y="222" width="196" height="64" rx="10" fill="#1B2430" opacity=".96"/>
+<circle cx="410" cy="244" r="9" fill="#45C1A5"/><path d="M405.5 244l3 3 5.5-6" stroke="#1B2430" stroke-width="1.8" fill="none"/>
+<text x="426" y="241" font-size="9.5" font-weight="700" fill="#fff">Added to cart</text><text x="426" y="254" font-size="8.5" fill="#B9C2CB">3 items · ₹2,547</text>
+<rect x="426" y="262" width="70" height="16" rx="8" fill="#45C1A5"/><text x="461" y="273" font-size="8" font-weight="700" fill="#1B2430" text-anchor="middle">Checkout</text>
+</svg></div></div>
+          <div class="build-body">
+            <p class="kind"><span class="concept">Concept build</span>E-commerce · .NET + React</p>
+            <h3>Online storefront with admin dashboard</h3>
+            <p>A shop customers can browse, filter and check out from, with an admin side for products, stock and orders.</p>
+            <div class="feats"><span class="feat">Catalogue and search</span><span class="feat">Cart and checkout</span><span class="feat">Order and stock admin</span></div>
+            <ul class="did"><li>React</li><li>ASP.NET Core Web API</li><li>Entity Framework</li><li>SQL Server</li><li>Azure</li></ul>
+            <div class="links"><a href="mailto:hello@zerolocksystems.help?subject=Storefront%20build">Scope a build like this</a></div>
+          </div>
+        </article>
+        <article class="build">
+          <div class="shot v2"><div class="browser"><div class="chrome"><i></i><i></i><i></i><span>Concept · clinic booking</span></div>
+            <svg class="screen" viewBox="0 0 600 300" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif" role="img" aria-label="Clinic booking concept screen">
+<rect width="600" height="300" fill="#F7F8FD"/>
+<rect width="600" height="40" fill="#fff"/><line x1="0" y1="40" x2="600" y2="40" stroke="#E2E6F3"/>
+<path d="M22 13h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#3B5BDB"/><text x="44" y="26" font-size="14" font-weight="800" fill="#1B2430">CareSlot</text>
+<g font-size="9.5" fill="#56616E"><text x="380" y="25">Doctors</text><text x="430" y="25" fill="#3B5BDB" font-weight="700">Appointments</text><text x="510" y="25">Records</text></g>
+<circle cx="578" cy="20" r="10" fill="#E3E9FF"/><text x="578" y="24" font-size="9" font-weight="700" fill="#3B5BDB" text-anchor="middle">RK</text>
+<rect x="18" y="54" width="190" height="232" rx="10" fill="#fff" stroke="#E2E6F3"/>
+<circle cx="56" cy="92" r="22" fill="#E3E9FF"/><circle cx="56" cy="86" r="8" fill="#3B5BDB"/><path d="M42 106c2-9 8-12 14-12s12 3 14 12" fill="#3B5BDB"/>
+<text x="88" y="88" font-size="11" font-weight="800" fill="#1B2430">Dr. Meera Iyer</text><text x="88" y="102" font-size="8.5" fill="#56616E">General physician</text>
+<g transform="translate(88 108)" fill="#F4B400"><path d="M4 0l1.2 2.6 2.8.3-2.1 1.9.6 2.8L4 6.2 1.5 7.6l.6-2.8L0 2.9l2.8-.3z"/><path transform="translate(9 0)" d="M4 0l1.2 2.6 2.8.3-2.1 1.9.6 2.8L4 6.2 1.5 7.6l.6-2.8L0 2.9l2.8-.3z"/><path transform="translate(18 0)" d="M4 0l1.2 2.6 2.8.3-2.1 1.9.6 2.8L4 6.2 1.5 7.6l.6-2.8L0 2.9l2.8-.3z"/><path transform="translate(27 0)" d="M4 0l1.2 2.6 2.8.3-2.1 1.9.6 2.8L4 6.2 1.5 7.6l.6-2.8L0 2.9l2.8-.3z"/></g>
+<line x1="32" y1="132" x2="194" y2="132" stroke="#E2E6F3"/>
+<g font-size="8.5" fill="#56616E"><text x="32" y="152">Clinic</text><text x="194" y="152" text-anchor="end" fill="#1B2430" font-weight="600">Indiranagar</text>
+<text x="32" y="172">Consultation</text><text x="194" y="172" text-anchor="end" fill="#1B2430" font-weight="600">30 min</text>
+<text x="32" y="192">Fee</text><text x="194" y="192" text-anchor="end" fill="#1B2430" font-weight="600">₹600</text></g>
+<rect x="32" y="210" width="162" height="62" rx="8" fill="#F7F8FD"/>
+<path d="M44 226h12v10H44z" fill="none" stroke="#3B5BDB" stroke-width="1.4"/><path d="M44 226l6 5 6-5" fill="none" stroke="#3B5BDB" stroke-width="1.4"/>
+<text x="64" y="234" font-size="8.5" fill="#1B2430" font-weight="600">SMS + email reminder</text><text x="64" y="247" font-size="8" fill="#56616E">24 h and 1 h before</text>
+<text x="226" y="70" font-size="13" font-weight="800" fill="#1B2430">Pick a time</text><text x="582" y="70" font-size="9" fill="#56616E" text-anchor="end">December 2026  ‹ ›</text>
+<g font-size="8" text-anchor="middle">
+<rect x="226" y="82" width="46" height="44" rx="8" fill="#fff" stroke="#E2E6F3"/><text x="249" y="98" fill="#8A93AD">MON</text><text x="249" y="116" font-size="13" font-weight="800" fill="#1B2430">21</text>
+<rect x="278" y="82" width="46" height="44" rx="8" fill="#3B5BDB"/><text x="301" y="98" fill="#C9D3FF">TUE</text><text x="301" y="116" font-size="13" font-weight="800" fill="#fff">22</text>
+<rect x="330" y="82" width="46" height="44" rx="8" fill="#fff" stroke="#E2E6F3"/><text x="353" y="98" fill="#8A93AD">WED</text><text x="353" y="116" font-size="13" font-weight="800" fill="#1B2430">23</text>
+<rect x="382" y="82" width="46" height="44" rx="8" fill="#fff" stroke="#E2E6F3"/><text x="405" y="98" fill="#8A93AD">THU</text><text x="405" y="116" font-size="13" font-weight="800" fill="#1B2430">24</text>
+<rect x="434" y="82" width="46" height="44" rx="8" fill="#fff" stroke="#E2E6F3"/><text x="457" y="98" fill="#8A93AD">FRI</text><text x="457" y="116" font-size="13" font-weight="800" fill="#1B2430">25</text>
+<rect x="486" y="82" width="46" height="44" rx="8" fill="#F1F2F7"/><text x="509" y="98" fill="#B4BACB">SAT</text><text x="509" y="116" font-size="13" font-weight="800" fill="#B4BACB">26</text>
+<rect x="538" y="82" width="44" height="44" rx="8" fill="#F1F2F7"/><text x="560" y="98" fill="#B4BACB">SUN</text><text x="560" y="116" font-size="13" font-weight="800" fill="#B4BACB">27</text>
+</g>
+<text x="226" y="148" font-size="9" font-weight="700" fill="#56616E">Morning</text>
+<g font-size="9" text-anchor="middle" font-weight="600">
+<rect x="226" y="156" width="80" height="24" rx="6" fill="#fff" stroke="#E2E6F3"/><text x="266" y="171.5" fill="#1B2430">09:00</text>
+<rect x="314" y="156" width="80" height="24" rx="6" fill="#F1F2F7"/><text x="354" y="171.5" fill="#B4BACB" text-decoration="line-through">09:30</text>
+<rect x="402" y="156" width="80" height="24" rx="6" fill="#fff" stroke="#E2E6F3"/><text x="442" y="171.5" fill="#1B2430">10:00</text>
+<rect x="490" y="156" width="92" height="24" rx="6" fill="#3B5BDB"/><text x="536" y="171.5" fill="#fff">10:30 ✓</text>
+</g>
+<text x="226" y="202" font-size="9" font-weight="700" fill="#56616E">Evening</text>
+<g font-size="9" text-anchor="middle" font-weight="600">
+<rect x="226" y="210" width="80" height="24" rx="6" fill="#fff" stroke="#E2E6F3"/><text x="266" y="225.5" fill="#1B2430">17:00</text>
+<rect x="314" y="210" width="80" height="24" rx="6" fill="#fff" stroke="#E2E6F3"/><text x="354" y="225.5" fill="#1B2430">17:30</text>
+<rect x="402" y="210" width="80" height="24" rx="6" fill="#F1F2F7"/><text x="442" y="225.5" fill="#B4BACB" text-decoration="line-through">18:00</text>
+<rect x="490" y="210" width="92" height="24" rx="6" fill="#fff" stroke="#E2E6F3"/><text x="536" y="225.5" fill="#1B2430">18:30</text>
+</g>
+<rect x="226" y="250" width="356" height="36" rx="9" fill="#1B2430"/>
+<text x="242" y="272" font-size="9.5" fill="#C9D3FF">Tue 22 Dec · 10:30 with Dr. Meera Iyer</text>
+<rect x="488" y="257" width="86" height="22" rx="11" fill="#7FA2FF"/><text x="531" y="271.5" font-size="9" font-weight="800" fill="#1B2430" text-anchor="middle">Confirm</text>
+</svg></div></div>
+          <div class="build-body">
+            <p class="kind"><span class="concept">Concept build</span>Healthcare · Python + Angular</p>
+            <h3>Clinic appointment booking platform</h3>
+            <p>Patients pick a doctor and a free slot, get reminders, and staff manage schedules and records behind role-based logins.</p>
+            <div class="feats"><span class="feat">Live slot availability</span><span class="feat">Email and SMS reminders</span><span class="feat">Role-based access</span></div>
+            <ul class="did"><li>Angular</li><li>TypeScript</li><li>Python</li><li>PostgreSQL</li><li>Docker</li><li>AWS</li></ul>
+            <div class="links"><a href="mailto:hello@zerolocksystems.help?subject=Booking%20platform%20build">Scope a build like this</a></div>
+          </div>
+        </article>
+        <article class="build">
+          <div class="shot v3"><div class="browser"><div class="chrome"><i></i><i></i><i></i><span>Concept · property listings</span></div>
+            <svg class="screen" viewBox="0 0 600 300" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif" role="img" aria-label="Property listings concept screen">
+<rect width="600" height="300" fill="#FBF8F3"/>
+<rect width="600" height="40" fill="#fff"/><line x1="0" y1="40" x2="600" y2="40" stroke="#EDE6DA"/>
+<path d="M18 26l10-9 10 9v8H18z" fill="#B7791F"/><text x="46" y="27" font-size="14" font-weight="800" fill="#1B2430">HomeHaven</text>
+<g font-size="8.5" font-weight="600"><rect x="170" y="11" width="62" height="19" rx="9.5" fill="#1B2430"/><text x="201" y="24" fill="#fff" text-anchor="middle">Buy</text>
+<rect x="238" y="11" width="62" height="19" rx="9.5" fill="#F3EBDD"/><text x="269" y="24" fill="#5C3D00" text-anchor="middle">Rent</text>
+<rect x="306" y="11" width="80" height="19" rx="9.5" fill="#fff" stroke="#E3D7C3"/><text x="346" y="24" fill="#56616E" text-anchor="middle">2–3 BHK ▾</text>
+<rect x="392" y="11" width="92" height="19" rx="9.5" fill="#fff" stroke="#E3D7C3"/><text x="438" y="24" fill="#56616E" text-anchor="middle">Under ₹1.5 Cr ▾</text></g>
+<text x="582" y="25" font-size="9" fill="#B7791F" font-weight="700" text-anchor="end">♥ Saved (4)</text>
+<text x="18" y="62" font-size="12" font-weight="800" fill="#1B2430">128 homes in Gurugram</text>
+<g>
+<rect x="18" y="72" width="250" height="68" rx="8" fill="#fff" stroke="#EDE6DA"/>
+<rect x="24" y="78" width="80" height="56" rx="5" fill="#F3EBDD"/><path d="M38 116l26-20 26 20v12H38z" fill="#B7791F"/><rect x="58" y="114" width="12" height="14" fill="#F3EBDD"/><circle cx="92" cy="86" r="5" fill="#F7D774"/>
+<text x="114" y="94" font-size="12" font-weight="800" fill="#1B2430">₹1.20 Cr</text><text x="114" y="108" font-size="8.5" fill="#56616E">3 BHK · 1,650 sq ft · Sector 57</text>
+<rect x="114" y="116" width="46" height="13" rx="3" fill="#E7F3EE"/><text x="137" y="125.5" font-size="7.5" font-weight="700" fill="#0E6B5C" text-anchor="middle">Ready</text><text x="258" y="94" font-size="11" fill="#C2255C" text-anchor="end">♥</text>
+<rect x="18" y="148" width="250" height="68" rx="8" fill="#fff" stroke="#B7791F" stroke-width="1.5"/>
+<rect x="24" y="154" width="80" height="56" rx="5" fill="#E6EEF5"/><rect x="40" y="164" width="48" height="40" fill="#5B7A99"/><g fill="#E6EEF5"><rect x="46" y="170" width="8" height="7"/><rect x="60" y="170" width="8" height="7"/><rect x="74" y="170" width="8" height="7"/><rect x="46" y="183" width="8" height="7"/><rect x="60" y="183" width="8" height="7"/><rect x="74" y="183" width="8" height="7"/></g>
+<text x="114" y="170" font-size="12" font-weight="800" fill="#1B2430">₹86 L</text><text x="114" y="184" font-size="8.5" fill="#56616E">2 BHK · 1,120 sq ft · Golf Course Rd</text>
+<rect x="114" y="192" width="62" height="13" rx="3" fill="#F3EBDD"/><text x="145" y="201.5" font-size="7.5" font-weight="700" fill="#5C3D00" text-anchor="middle">New launch</text>
+<rect x="18" y="224" width="250" height="68" rx="8" fill="#fff" stroke="#EDE6DA"/>
+<rect x="24" y="230" width="80" height="56" rx="5" fill="#E9F2E6"/><path d="M34 270l18-16 14 10 12-8 18 14v8H34z" fill="#4E8A3E"/><path d="M50 266l14-12 14 12v14H50z" fill="#fff" stroke="#4E8A3E"/>
+<text x="114" y="246" font-size="12" font-weight="800" fill="#1B2430">₹1.45 Cr</text><text x="114" y="260" font-size="8.5" fill="#56616E">3 BHK villa · 2,100 sq ft · Sohna Rd</text>
+</g>
+<rect x="282" y="52" width="300" height="240" rx="10" fill="#EEF0E8"/>
+<g stroke="#fff" stroke-linecap="round"><path d="M282 140c60-10 120 20 300-6" stroke-width="10"/><path d="M380 52c-6 80 10 160-2 240" stroke-width="8"/><path d="M282 230c90-8 170 12 300-20" stroke-width="6"/><path d="M500 52l-30 240" stroke-width="5"/></g>
+<path d="M430 180c20-14 50-10 64 6s-4 40-30 40-50-30-34-46z" fill="#D5E6CC"/>
+<rect x="520" y="70" width="40" height="28" rx="4" fill="#D7E3EE"/>
+<g font-size="8.5" font-weight="800" text-anchor="middle">
+<rect x="318" y="98" width="52" height="19" rx="9.5" fill="#fff" stroke="#1B2430"/><text x="344" y="111" fill="#1B2430">₹1.20 Cr</text>
+<rect x="414" y="150" width="46" height="22" rx="11" fill="#B7791F"/><path d="M432 172l5 6 5-6z" fill="#B7791F"/><text x="437" y="164.5" fill="#fff">₹86 L</text>
+<rect x="510" y="214" width="56" height="19" rx="9.5" fill="#fff" stroke="#1B2430"/><text x="538" y="227" fill="#1B2430">₹1.45 Cr</text>
+<rect x="452" y="80" width="46" height="19" rx="9.5" fill="#fff" stroke="#1B2430"/><text x="475" y="93" fill="#1B2430">₹72 L</text>
+<rect x="320" y="240" width="50" height="19" rx="9.5" fill="#fff" stroke="#1B2430"/><text x="345" y="253" fill="#1B2430">₹2.1 Cr</text>
+</g>
+<g fill="#fff" stroke="#D5D9CE"><rect x="552" y="236" width="22" height="22" rx="4"/><rect x="552" y="262" width="22" height="22" rx="4"/></g>
+<text x="563" y="251.5" font-size="13" fill="#56616E" text-anchor="middle">+</text><text x="563" y="277.5" font-size="13" fill="#56616E" text-anchor="middle">−</text>
+</svg></div></div>
+          <div class="build-body">
+            <p class="kind"><span class="concept">Concept build</span>Real estate · ASP.NET MVC</p>
+            <h3>Property listings site with search</h3>
+            <p>Server-rendered listings that load fast and rank well in search, with filters, a map view and enquiry forms that go to agents.</p>
+            <div class="feats"><span class="feat">Filters and map view</span><span class="feat">SEO-friendly pages</span><span class="feat">Agent enquiry inbox</span></div>
+            <ul class="did"><li>ASP.NET MVC</li><li>C#</li><li>Entity Framework</li><li>SQL Server</li><li>IIS / Azure</li></ul>
+            <div class="links"><a href="mailto:hello@zerolocksystems.help?subject=Listings%20site%20build">Scope a build like this</a></div>
+          </div>
+        </article>
+        <article class="build">
+          <div class="shot v4"><div class="browser"><div class="chrome"><i></i><i></i><i></i><span>Concept · analytics dashboard</span></div>
+            <svg class="screen" viewBox="0 0 600 300" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif" role="img" aria-label="Analytics dashboard concept screen">
+<rect width="600" height="300" fill="#F8F6F9"/>
+<rect width="120" height="300" fill="#24152B"/>
+<rect x="14" y="14" width="22" height="22" rx="6" fill="#C2255C"/><path d="M20 30v-5M25 30v-9M30 30v-7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+<text x="44" y="29" font-size="12" font-weight="800" fill="#fff">Metricly</text>
+<g font-size="9"><rect x="10" y="54" width="100" height="22" rx="6" fill="#3A2244"/><text x="22" y="68.5" fill="#fff" font-weight="700">Overview</text>
+<text x="22" y="96" fill="#B9A6C4">Revenue</text><text x="22" y="120" fill="#B9A6C4">Customers</text><text x="22" y="144" fill="#B9A6C4">Reports</text><text x="22" y="168" fill="#B9A6C4">Settings</text></g>
+<rect x="10" y="246" width="100" height="40" rx="8" fill="#3A2244"/><text x="20" y="262" font-size="8" fill="#B9A6C4">Workspace</text><text x="20" y="276" font-size="9.5" font-weight="700" fill="#fff">Acme Retail ▾</text>
+<text x="136" y="30" font-size="14" font-weight="800" fill="#1B2430">Overview</text>
+<rect x="452" y="16" width="130" height="20" rx="10" fill="#fff" stroke="#E7E1EA"/><text x="517" y="29.5" font-size="8.5" fill="#56616E" text-anchor="middle">Last 30 days ▾</text>
+<g>
+<rect x="136" y="48" width="141" height="58" rx="9" fill="#fff" stroke="#E7E1EA"/><text x="148" y="66" font-size="8.5" fill="#56616E">Revenue</text><text x="148" y="88" font-size="16" font-weight="800" fill="#1B2430">₹18.4 L</text><text x="265" y="88" font-size="8.5" font-weight="700" fill="#0E6B5C" text-anchor="end">▲ 12%</text>
+<rect x="288" y="48" width="141" height="58" rx="9" fill="#fff" stroke="#E7E1EA"/><text x="300" y="66" font-size="8.5" fill="#56616E">Active users</text><text x="300" y="88" font-size="16" font-weight="800" fill="#1B2430">4,982</text><text x="417" y="88" font-size="8.5" font-weight="700" fill="#0E6B5C" text-anchor="end">▲ 8%</text>
+<rect x="440" y="48" width="142" height="58" rx="9" fill="#fff" stroke="#E7E1EA"/><text x="452" y="66" font-size="8.5" fill="#56616E">Churn</text><text x="452" y="88" font-size="16" font-weight="800" fill="#1B2430">2.1%</text><text x="570" y="88" font-size="8.5" font-weight="700" fill="#C2255C" text-anchor="end">▼ 0.4</text>
+</g>
+<rect x="136" y="116" width="293" height="176" rx="9" fill="#fff" stroke="#E7E1EA"/>
+<text x="148" y="136" font-size="10" font-weight="700" fill="#1B2430">Revenue trend</text>
+<g stroke="#F0ECF2"><line x1="148" y1="160" x2="418" y2="160"/><line x1="148" y1="195" x2="418" y2="195"/><line x1="148" y1="230" x2="418" y2="230"/><line x1="148" y1="265" x2="418" y2="265"/></g>
+<path d="M148 250 L175 242 L202 246 L229 228 L256 232 L283 212 L310 216 L337 196 L364 190 L391 172 L418 160 L418 265 L148 265Z" fill="#C2255C" opacity=".1"/>
+<path d="M148 250 L175 242 L202 246 L229 228 L256 232 L283 212 L310 216 L337 196 L364 190 L391 172 L418 160" fill="none" stroke="#C2255C" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M148 258 L175 254 L202 255 L229 248 L256 246 L283 240 L310 238 L337 232 L364 230 L391 222 L418 218" fill="none" stroke="#B9A6C4" stroke-width="1.8" stroke-dasharray="4 3"/>
+<circle cx="391" cy="172" r="4" fill="#fff" stroke="#C2255C" stroke-width="2"/>
+<rect x="340" y="140" width="72" height="24" rx="5" fill="#24152B"/><text x="376" y="155.5" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">₹72.6K · Dec 19</text>
+<rect x="440" y="116" width="142" height="96" rx="9" fill="#fff" stroke="#E7E1EA"/>
+<text x="452" y="136" font-size="10" font-weight="700" fill="#1B2430">By channel</text>
+<g><rect x="452" y="146" width="96" height="9" rx="4.5" fill="#C2255C"/><text x="552" y="154" font-size="7.5" fill="#56616E">Web</text>
+<rect x="452" y="162" width="70" height="9" rx="4.5" fill="#E07BA1"/><text x="526" y="170" font-size="7.5" fill="#56616E">App</text>
+<rect x="452" y="178" width="46" height="9" rx="4.5" fill="#B9A6C4"/><text x="502" y="186" font-size="7.5" fill="#56616E">Partners</text>
+<rect x="452" y="194" width="24" height="9" rx="4.5" fill="#E7E1EA"/><text x="480" y="202" font-size="7.5" fill="#56616E">Other</text></g>
+<rect x="440" y="220" width="142" height="72" rx="9" fill="#fff" stroke="#E7E1EA"/>
+<text x="452" y="238" font-size="10" font-weight="700" fill="#1B2430">Scheduled</text>
+<g font-size="8"><circle cx="456" cy="253" r="3" fill="#0E6B5C"/><text x="464" y="256" fill="#1B2430">Weekly sales · Mon 9:00</text>
+<circle cx="456" cy="269" r="3" fill="#0E6B5C"/><text x="464" y="272" fill="#1B2430">Churn report · 1st</text>
+<circle cx="456" cy="285" r="3" fill="#B9A6C4"/><text x="464" y="288" fill="#56616E">CSV export · paused</text></g>
+</svg></div></div>
+          <div class="build-body">
+            <p class="kind"><span class="concept">Concept build</span>SaaS · Python + React</p>
+            <h3>Multi-tenant analytics dashboard</h3>
+            <p>A web app where each customer company signs in to its own space and sees charts and reports built from its own data.</p>
+            <div class="feats"><span class="feat">Separate data per customer</span><span class="feat">Charts and CSV export</span><span class="feat">Scheduled reports</span></div>
+            <ul class="did"><li>React</li><li>Python</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li><li>Kubernetes</li></ul>
+            <div class="links"><a href="mailto:hello@zerolocksystems.help?subject=Dashboard%20build">Scope a build like this</a></div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects" class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Open-source projects</h2>
+        <p>Working code you can run, built around the problems my clients face. Each repository has tests, a README with measured results, and runs with one command. All data is synthetic.</p>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <p class="sector">RegTech, AML screening</p>
+          <h3>Name Screening Engine</h3>
+          <p>Sanctions, PEP and adverse-media name screening with fuzzy matching, explainable scores and a back-pressured pipeline.</p>
+          <ul>
+            <li><span><b class="num">27,700</b> names/second on 2 vCPUs</span></li>
+            <li><span><b class="num">93–100%</b> of disguised names caught</span></li>
+            <li><span>.NET 8, Channels, Jaro-Winkler, 34 tests</span></li>
+          </ul>
+          <a href="https://github.com/bharatkumaarchoudhary-glitch/name-screening-engine">View code on GitHub</a>
+        </article>
+        <article class="project">
+          <p class="sector">Background screening</p>
+          <h3>Background Check Order API</h3>
+          <p>FCRA-style workflow: orders, vendor results, review, pre-adverse notice, response window and disputes.</p>
+          <ul>
+            <li><span>Idempotent order creation</span></li>
+            <li><span>Optimistic concurrency with ETags</span></li>
+            <li><span>Append-only audit trail, 26 tests</span></li>
+          </ul>
+          <a href="https://github.com/bharatkumaarchoudhary-glitch/background-check-api">View code on GitHub</a>
+        </article>
+        <article class="project">
+          <p class="sector">Legacy modernization</p>
+          <h3>.NET Modernization Case Study</h3>
+          <p>A blocking legacy service rebuilt on async .NET 8, with characterisation tests proving the output is unchanged.</p>
+          <ul>
+            <li><span><b class="num">22.6x</b> throughput on the same hardware</span></li>
+            <li><span>p99 latency from <b class="num">3.3 s</b> to <b class="num">35 ms</b></span></li>
+            <li><span>Totals fixed on 649 of 1,000 statements</span></li>
+          </ul>
+          <a href="https://github.com/bharatkumaarchoudhary-glitch/dotnet-modernization-case-study">View code on GitHub</a>
+        </article>
+        <article class="project">
+          <p class="sector">Healthcare compliance</p>
+          <h3>Credential Expiry Tracker</h3>
+          <p>Licences, certifications and immunisations per role: who can work today, and expiry reminders sent exactly once.</p>
+          <ul>
+            <li><span>Four validity rules, including flu season</span></li>
+            <li><span>60/30/7/0-day reminders, never duplicated</span></li>
+            <li><span>Look-ahead compliance by date, 25 tests</span></li>
+          </ul>
+          <a href="https://github.com/bharatkumaarchoudhary-glitch/credential-expiry-tracker">View code on GitHub</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="block">
+    <div class="wrap split">
+      <div>
+        <h2>Tech stack</h2>
+        <dl class="deflist">
+          <div><dt>Languages</dt><dd>C#, Python, JavaScript (ES6+), TypeScript, SQL</dd></div>
+          <div><dt>Backend</dt><dd>ASP.NET Core, ASP.NET MVC, .NET Framework, Web API, Entity Framework, ADO.NET, Python, gRPC, REST, SOAP</dd></div>
+          <div><dt>Architecture</dt><dd>Microservices, SOA, event-driven (Apache Kafka), MVVM, async programming</dd></div>
+          <div><dt>Databases</dt><dd>PostgreSQL, SQL Server, stored procedures, query optimisation, indexing, SSMS, DBeaver</dd></div>
+          <div><dt>Cloud &amp; DevOps</dt><dd>Docker, Kubernetes, AWS, Azure, Git, GitHub, Bitbucket, Jira</dd></div>
+          <div><dt>Front end</dt><dd>React, Angular, HTML5, CSS3, responsive design</dd></div>
+          <div><dt>Desktop</dt><dd>WPF, XAML, MVVM</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2>How I work</h2>
+        <dl class="deflist">
+          <div><dt>Your time zone</dt><dd>Daily overlap with UK afternoons and US East Coast mornings. Based in India (IST, UTC+5:30).</dd></div>
+          <div><dt>Clear, fixed scope</dt><dd>A written scope and price before work starts. 50% upfront, the rest on delivery.</dd></div>
+          <div><dt>Weekly updates</dt><dd>A short written update and a call every week, with before-and-after numbers.</dd></div>
+          <div><dt>You own everything</dt><dd>Code and IP transfer to you on payment. Happy to sign your NDA first.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h2>Need something built, or a slow system fixed?</h2>
+        <p>Tell me what you're building or what's slowing you down. I'll reply within one working day with a few questions and a time for a 20-minute call.</p>
+      </div>
+      <div>
+        <a class="mail" href="mailto:hello@zerolocksystems.help?subject=Project%20enquiry">hello@zerolocksystems.help</a>
+        <div class="ctas">
+          <a class="btn btn-primary" href="mailto:hello@zerolocksystems.help?subject=Project%20enquiry">Email me</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/bharat-kumar-choudhary-27893116b">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/bharatkumaarchoudhary-glitch">GitHub</a>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <span>© 2026 Zerolock Systems</span>
+      <span>Founded by Bharat Kumar Choudhary, MCA</span>
+    </footer>
+  </div>
 </section>
 
-<section aria-label="Results" class="wrap" style="max-width: 1120px; margin: 0 auto; padding: 0 40px 88px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: #E2E8F0; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden">
-<div style="background: #FFFFFF; padding: 28px"><p style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">12.8M</p><p style="font-size: 15px; color: #475569; margin-top: 6px">articles a day through a pipeline I re-architected</p></div>
-<div style="background: #FFFFFF; padding: 28px"><p style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">6.4x</p><p style="font-size: 15px; color: #475569; margin-top: 6px">more daily throughput on the same platform</p></div>
-<div style="background: #FFFFFF; padding: 28px"><p style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">0</p><p style="font-size: 15px; color: #475569; margin-top: 6px">PostgreSQL deadlocks after a single-writer redesign</p></div>
-<div style="background: #FFFFFF; padding: 28px"><p style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">10 s</p><p style="font-size: 15px; color: #475569; margin-top: 6px">idle time between batches, down from 1 minute</p></div>
-</div>
-</section>
-
-<section id="services" style="background: #FFFFFF; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0">
-<div class="wrap" style="max-width: 1120px; margin: 0 auto; padding: 88px 40px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
-<h2 style="font-size: 40px; letter-spacing: -0.01em">Services</h2>
-<p style="font-size: 18px; line-height: 1.55; color: #475569">Three fixed-scope offers. Each starts with a free 20-minute call and a written quote.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
-<article style="border: 1px solid #E2E8F0; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 14px; background: #F8FAFC">
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1D4ED8">2 weeks · Fixed price</p>
-<h3 style="font-size: 24px">Performance audit</h3>
-<p style="font-size: 16px; line-height: 1.6; color: #334155">Slow pipelines, Kafka lag, PostgreSQL or SQL Server deadlocks, batch jobs that crawl. I measure each stage at p50, p95 and p99, find the bottlenecks and hand you a written plan with the fixes ranked by impact.</p>
-</article>
-<article style="border: 1px solid #E2E8F0; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 14px; background: #F8FAFC">
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1D4ED8">Per service · Fixed price</p>
-<h3 style="font-size: 24px">Legacy .NET modernization</h3>
-<p style="font-size: 16px; line-height: 1.6; color: #334155">ADO.NET, ASP.NET MVC or .NET Framework apps moved to modern .NET with Entity Framework, Docker and Kubernetes on AWS or Azure. One service first, so you see results before committing to more.</p>
-</article>
-<article style="border: 1px solid #E2E8F0; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 14px; background: #F8FAFC">
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1D4ED8">Monthly · Dedicated hours</p>
-<h3 style="font-size: 24px">Compliance platform builds</h3>
-<p style="font-size: 16px; line-height: 1.6; color: #334155">Screening, background-check, KYC/AML and document workflow features built end to end: .NET APIs, event-driven microservices and React front ends, by an engineer who already knows the domain.</p>
-</article>
-</div>
-</div>
-</section>
-
-<section id="work" class="wrap" style="max-width: 1120px; margin: 0 auto; padding: 88px 40px; display: flex; flex-direction: column; gap: 40px">
-<h2 style="font-size: 40px; letter-spacing: -0.01em">Case studies</h2>
-<div style="display: flex; flex-direction: column; gap: 24px">
-<article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B">RegTech · Financial crime compliance · 2026</p>
-<h3 style="font-size: 26px; line-height: 1.2">Adverse media screening pipeline: 2M to 12.8M articles a day</h3>
-<p style="font-size: 14px; color: #64748B">.NET Core · PostgreSQL · Kafka · gRPC · Docker · Kubernetes · AWS · Azure</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.6; color: #334155">
-<p><strong style="color: #0F172A">Problem.</strong> A multi-language ETL pipeline couldn't keep up with daily news volume, and database deadlocks stalled ingestion.</p>
-<p><strong style="color: #0F172A">Approach.</strong> Rebuilt it as a Kafka producer–consumer design over 28 partitions, split into three independently deployable services, with a single-writer queue and async storage writes with back-pressure.</p>
-<p><strong style="color: #0F172A">Result.</strong> 6.4x throughput, zero deadlocks, batch idle time cut from 1 minute to 10 seconds, and self-healing consumers on Kubernetes.</p>
-</div>
-</article>
-<article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B">US compliance screening · Education &amp; healthcare</p>
-<h3 style="font-size: 26px; line-height: 1.2">Screening platform for students in clinical programs</h3>
-<p style="font-size: 14px; color: #64748B">ASP.NET MVC · .NET Core · React · Entity Framework · SQL Server · Kafka</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.6; color: #334155">
-<p><strong style="color: #0F172A">Problem.</strong> Universities and healthcare programs needed one place to track background checks, drug screenings, immunizations and clinical placement documents.</p>
-<p><strong style="color: #0F172A">Approach.</strong> Built full-stack features for all four record types, connected 6 microservices over REST and Kafka, and moved data access from ADO.NET to Entity Framework.</p>
-<p><strong style="color: #0F172A">Result.</strong> Less boilerplate across 6 services, faster delivery, and consistent screens built with a team of 4 front-end developers.</p>
-</div>
-</article>
-<article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B">Biometrics · Desktop</p>
-<h3 style="font-size: 26px; line-height: 1.2">Biometric enrollment app with FBI-compliant NIST output</h3>
-<p style="font-size: 14px; color: #64748B">WPF · C# · MVVM · Hardware SDK · EBTS/NIST · Cryptography</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.6; color: #334155">
-<p><strong style="color: #0F172A">Problem.</strong> Applicant enrollment needed fingerprint, photo and signature capture, and files the FBI would accept.</p>
-<p><strong style="color: #0F172A">Approach.</strong> Built the WPF/MVVM app from scratch in 4 modules, plus a custom EBTS-compliant NIST file engine, with async capture to keep the UI responsive.</p>
-<p><strong style="color: #0F172A">Result.</strong> A complete enrollment workflow with submissions accepted by the FBI and CBI.</p>
-</div>
-</article>
-</div>
-</section>
-
-<section id="projects" style="background: #FFFFFF; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0">
-<div class="wrap" style="max-width: 1120px; margin: 0 auto; padding: 88px 40px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
-<h2 style="font-size: 40px; letter-spacing: -0.01em">Open-source projects</h2>
-<p style="font-size: 18px; line-height: 1.55; color: #475569">Working code you can run, built around the problems my clients face. Each repository has tests, a README with measured results, and runs with one command. All data is synthetic.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px">
-<article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1D4ED8">RegTech · AML screening</p>
-<h3 style="font-size: 22px; line-height: 1.25">Name Screening Engine</h3>
-<p style="font-size: 16px; line-height: 1.6; color: #334155">Sanctions, PEP and adverse-media name screening with fuzzy matching, explainable scores and a back-pressured pipeline.</p>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li style="font-size: 15px; color: #0F172A">27,700 names/second on 2 vCPUs</li><li style="font-size: 15px; color: #0F172A">93–100% of disguised names caught</li><li style="font-size: 15px; color: #0F172A">.NET 8 · Channels · Jaro-Winkler · 34 tests</li></ul>
-<a href="https://github.com/bharatkumaarchoudhary-glitch/name-screening-engine" style="margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 15px">View code on GitHub →</a>
-</article>
-<article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1D4ED8">Background screening</p>
-<h3 style="font-size: 22px; line-height: 1.25">Background Check Order API</h3>
-<p style="font-size: 16px; line-height: 1.6; color: #334155">FCRA-style workflow: orders, vendor results, review, pre-adverse notice, response window and disputes.</p>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li style="font-size: 15px; color: #0F172A">Idempotent order creation</li><li style="font-size: 15px; color: #0F172A">Optimistic concurrency with ETags</li><li style="font-size: 15px; color: #0F172A">Append-only audit trail · 26 tests</li></ul>
-<a href="https://github.com/bharatkumaarchoudhary-glitch/background-check-api" style="margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 15px">View code on GitHub →</a>
-</article>
-<article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1D4ED8">Legacy modernization</p>
-<h3 style="font-size: 22px; line-height: 1.25">.NET Modernization Case Study</h3>
-<p style="font-size: 16px; line-height: 1.6; color: #334155">A blocking legacy service rebuilt on async .NET 8, with characterisation tests proving the output is unchanged.</p>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li style="font-size: 15px; color: #0F172A">22.6x throughput on the same hardware</li><li style="font-size: 15px; color: #0F172A">p99 latency from 3.3 s to 35 ms</li><li style="font-size: 15px; color: #0F172A">Totals fixed on 649 of 1,000 statements</li></ul>
-<a href="https://github.com/bharatkumaarchoudhary-glitch/dotnet-modernization-case-study" style="margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 15px">View code on GitHub →</a>
-</article>
-<article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1D4ED8">Healthcare compliance</p>
-<h3 style="font-size: 22px; line-height: 1.25">Credential Expiry Tracker</h3>
-<p style="font-size: 16px; line-height: 1.6; color: #334155">Licences, certifications and immunisations per role: who can work today, and expiry reminders sent exactly once.</p>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li style="font-size: 15px; color: #0F172A">Four validity rules, including flu season</li><li style="font-size: 15px; color: #0F172A">60/30/7/0-day reminders, never duplicated</li><li style="font-size: 15px; color: #0F172A">Look-ahead compliance by date · 25 tests</li></ul>
-<a href="https://github.com/bharatkumaarchoudhary-glitch/credential-expiry-tracker" style="margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 15px">View code on GitHub →</a>
-</article>
-</div>
-</div>
-</section>
-
-<section aria-label="Tech stack" style="background: #0F172A; color: #F8FAFC">
-<div class="wrap" style="max-width: 1120px; margin: 0 auto; padding: 72px 40px; display: flex; flex-direction: column; gap: 24px">
-<h2 style="font-size: 32px; color: #F8FAFC">Tech stack</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; font-size: 16px; line-height: 1.6">
-<div><p style="font-weight: 600; color: #FFFFFF">Backend</p><p style="color: #CBD5E1">C#, ASP.NET Core, Web API, gRPC, Entity Framework, .NET Framework</p></div>
-<div><p style="font-weight: 600; color: #FFFFFF">Data &amp; messaging</p><p style="color: #CBD5E1">PostgreSQL, SQL Server, stored procedures, query tuning, Apache Kafka</p></div>
-<div><p style="font-weight: 600; color: #FFFFFF">Cloud &amp; DevOps</p><p style="color: #CBD5E1">Docker, Kubernetes, AWS, Azure, Git, GitHub</p></div>
-<div><p style="font-weight: 600; color: #FFFFFF">Front end &amp; desktop</p><p style="color: #CBD5E1">React, JavaScript, WPF, XAML, MVVM</p></div>
-</div>
-</div>
-</section>
-
-<section id="how" class="wrap" style="max-width: 1120px; margin: 0 auto; padding: 88px 40px; display: flex; flex-direction: column; gap: 36px">
-<h2 style="font-size: 40px; letter-spacing: -0.01em">How I work</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 20px">Your time zone</h3><p style="font-size: 16px; line-height: 1.6; color: #475569">Daily overlap with UK afternoons and US East Coast mornings. Based in India (IST, UTC+5:30).</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 20px">Clear, fixed scope</h3><p style="font-size: 16px; line-height: 1.6; color: #475569">A written scope and price before work starts. 50% upfront, the rest on delivery.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 20px">Weekly updates</h3><p style="font-size: 16px; line-height: 1.6; color: #475569">A short written update and a call every week, with before-and-after numbers.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 20px">You own everything</h3><p style="font-size: 16px; line-height: 1.6; color: #475569">Code and IP transfer to you on payment. Happy to sign your NDA first.</p></div>
-</div>
-</section>
-
-<section id="contact" style="background: #FFFFFF; border-top: 1px solid #E2E8F0">
-<div class="wrap" style="max-width: 1120px; margin: 0 auto; padding: 88px 40px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
-<h2 style="font-size: 40px; letter-spacing: -0.01em">Have a slow or aging .NET system?</h2>
-<p style="font-size: 18px; line-height: 1.55; color: #475569; max-width: 680px">Tell me what's slowing you down. I'll reply within one working day with a few questions and a time for a 20-minute call.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
-<a href="mailto:hello@zerolocksystems.help?subject=Project%20enquiry" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; background: #1D4ED8; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">Email me</a>
-<a href="https://linkedin.com/in/bharat-kumar-choudhary-27893116b" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #CBD5E1; color: #0F172A; font-weight: 600; font-size: 16px; text-decoration: none">LinkedIn</a>
-<a href="https://github.com/bharatkumaarchoudhary-glitch" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #CBD5E1; color: #0F172A; font-weight: 600; font-size: 16px; text-decoration: none">GitHub</a>
-</div>
-<p style="font-size: 15px; color: #475569">hello@zerolocksystems.help</p>
-</div>
-</section>
-
-<footer class="wrap" style="max-width: 1120px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px; color: #64748B">
-<p>© 2026 Zerolock Systems</p>
-<p>Founded by Bharat Kumar Choudhary, MCA</p>
-</footer>
-
-</div>
 </body>
 </html>
